@@ -410,15 +410,21 @@
 	}
 
 	.coords-pill {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.24rem 0.68rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface-1);
-		color: var(--ink-2);
-		font-size: 0.64rem;
-		letter-spacing: 0.1em;
+		display: none;
+	}
+
+	@media (min-width: 640px) {
+		.coords-pill {
+			display: inline-flex;
+			align-items: center;
+			padding: 0.24rem 0.68rem;
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			background: var(--surface-1);
+			color: var(--ink-2);
+			font-size: 0.64rem;
+			letter-spacing: 0.1em;
+		}
 	}
 
 	.opening {
@@ -446,7 +452,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		font-size: clamp(3.3rem, 13.5vw, 5.8rem);
+		font-size: clamp(2.5rem, 12vw, 5.8rem);
 		font-weight: 600;
 		letter-spacing: -0.065em;
 		line-height: 0.82;
@@ -585,6 +591,39 @@
 		grid-column: 1 / -1;
 		width: min(88vw, 25rem);
 		justify-self: center;
+	}
+
+	@media (max-width: 959px) {
+		.copy {
+			display: contents;
+		}
+
+		.nameplate {
+			order: 1;
+			grid-column: 1 / -1;
+		}
+
+		.portrait-layer {
+			order: 2;
+			grid-column: 1 / -1;
+			width: min(88vw, 25rem);
+			justify-self: center;
+		}
+
+		.metrics-grid {
+			order: 3;
+			grid-column: 1 / -1;
+		}
+
+		.lede-card {
+			order: 4;
+			grid-column: 1 / -1;
+		}
+
+		.dossier-grid {
+			order: 5;
+			grid-column: 1 / -1;
+		}
 	}
 
 	@media (min-width: 640px) {

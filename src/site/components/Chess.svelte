@@ -62,10 +62,20 @@
 	<SectionHead index={strings.chess.index} kicker={strings.chess.kicker}>
 		{#snippet right()}
 			{#if chess.url}
-				<a class="chess-profile-pill meta" href={chess.url} target="_blank" rel="noopener">
+				<a
+					class="chess-profile-pill meta"
+					href={chess.url}
+					target="_blank"
+					rel="noopener"
+					title={`Chess.com: @${chess.username}`}
+					aria-label={`Chess.com profile: @${chess.username}`}
+				>
 					<span class="live-dot" aria-hidden="true"></span>
-					<span>@{chess.username}</span>
-					<span aria-hidden="true">↗</span>
+					<svg class="pill-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+						<path d="M12 0a3.85 3.85 0 0 0-3.875 3.846A3.84 3.84 0 0 0 9.73 6.969l-2.79 1.85c0 .622.144 1.114.434 1.649H9.83c-.014.245-.014.549-.014.925 0 .025.003.048.006.071-.064 1.353-.507 3.472-3.62 5.842-.816.625-1.423 1.495-1.806 2.533a.33.33 0 0 0-.045.084 8.124 8.124 0 0 0-.39 2.516c0 .1.216 1.561 8.038 1.561 7.822 0 8.039-1.461 8.039-1.561a8.13 8.13 0 0 0-.39-2.516.326.326 0 0 0-.046-.084c-1.354-3.69-3.83-4.223-3.62-5.843.003-.023.006-.046.006-.071 0-.376 0-.68-.014-.925h2.456c.29-.535.434-1.027.434-1.649l-2.79-1.85a3.84 3.84 0 0 0 1.605-3.123A3.85 3.85 0 0 0 12 0Z"/>
+					</svg>
+					<span class="pill-text">@{chess.username}</span>
+					<span class="pill-arrow" aria-hidden="true">↗</span>
 				</a>
 			{/if}
 		{/snippet}
@@ -199,8 +209,9 @@
 	.chess-profile-pill {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
-		padding: 0.38rem 0.75rem;
+		gap: 0.35rem;
+		min-height: 1.85rem;
+		padding: 0.28rem 0.55rem;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
 		background: var(--surface-1);
@@ -214,6 +225,30 @@
 	.chess-profile-pill:hover {
 		border-color: var(--accent);
 		background: var(--accent-soft);
+	}
+
+	.pill-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.pill-text,
+	.pill-arrow {
+		display: none;
+	}
+
+	@media (min-width: 640px) {
+		.chess-profile-pill {
+			gap: 0.45rem;
+			padding: 0.38rem 0.75rem;
+		}
+
+		.pill-text,
+		.pill-arrow {
+			display: inline;
+		}
 	}
 
 	.live-dot {

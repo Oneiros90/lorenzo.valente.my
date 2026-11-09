@@ -50,15 +50,34 @@
 				type="button"
 				class={["view-btn", { active: viewMode === "detailed" }]}
 				onclick={() => (viewMode = "detailed")}
+				title={strings.work.viewDetailed}
+				aria-label={strings.work.viewDetailed}
 			>
-				{strings.work.viewDetailed}
+				<span class="view-icon" aria-hidden="true">
+					<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+						<rect x="1" y="1" width="6" height="6" rx="1" />
+						<rect x="9" y="1" width="6" height="6" rx="1" />
+						<rect x="1" y="9" width="6" height="6" rx="1" />
+						<rect x="9" y="9" width="6" height="6" rx="1" />
+					</svg>
+				</span>
+				<span class="view-text">{strings.work.viewDetailed}</span>
 			</button>
 			<button
 				type="button"
 				class={["view-btn", { active: viewMode === "compact" }]}
 				onclick={() => (viewMode = "compact")}
+				title={strings.work.viewCompact}
+				aria-label={strings.work.viewCompact}
 			>
-				{strings.work.viewCompact}
+				<span class="view-icon" aria-hidden="true">
+					<svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+						<rect x="1" y="2" width="14" height="2.5" rx="0.5" />
+						<rect x="1" y="6.75" width="14" height="2.5" rx="0.5" />
+						<rect x="1" y="11.5" width="14" height="2.5" rx="0.5" />
+					</svg>
+				</span>
+				<span class="view-text">{strings.work.viewCompact}</span>
 			</button>
 		</div>
 	</SectionHead>
@@ -343,14 +362,20 @@
 <style>
 	.view-switcher {
 		display: inline-flex;
+		align-items: center;
 		border: 1px solid var(--line-strong);
 		border-radius: var(--radius);
 		background: var(--surface-1);
 		overflow: hidden;
+		flex-shrink: 0;
 	}
 
 	.view-btn {
-		padding: 0.35rem 0.7rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 1.85rem;
+		padding: 0.3rem 0.55rem;
 		font-family: var(--font-mono);
 		font-size: 0.64rem;
 		letter-spacing: 0.08em;
@@ -370,6 +395,27 @@
 		background: var(--accent);
 		color: #050506;
 		font-weight: 600;
+	}
+
+	.view-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		line-height: 1;
+	}
+
+	.view-text {
+		display: none;
+	}
+
+	@media (min-width: 640px) {
+		.view-btn {
+			padding: 0.35rem 0.75rem;
+		}
+
+		.view-text {
+			display: inline;
+		}
 	}
 
 	/* Career Cockpit Bar */

@@ -44,12 +44,6 @@
 
 	const themeLabel = $derived(theme === 'dark' ? strings.nav.themeLight : strings.nav.themeDark);
 
-	function cycleAccent() {
-		const idx = ACCENT_PRESETS.findIndex((p) => p.id === accent);
-		const next = ACCENT_PRESETS[(idx + 1) % ACCENT_PRESETS.length];
-		if (next) onaccent(next.id);
-	}
-
 	function close(restoreFocus = false) {
 		open = false;
 		if (restoreFocus) {
@@ -131,64 +125,56 @@
 	</div>
 
 	<div class="tools">
-		<button
-			type="button"
-			class="cmd-btn"
-			onclick={oncmd}
-			title="Command Palette (⌘K / Ctrl+K)"
-		>
-			<span>{strings.nav.cmd}</span>
-		</button>
+		<div class="desktop-tools">
+			<button
+				type="button"
+				class="cmd-btn"
+				onclick={oncmd}
+				title="Command Palette (⌘K / Ctrl+K)"
+			>
+				<span>{strings.nav.cmd}</span>
+			</button>
 
-		<div class="accent-dots" role="group" aria-label={strings.nav.accent}>
-			{#each ACCENT_PRESETS as preset (preset.id)}
-				<button
-					type="button"
-					class={['accent-dot', { active: accent === preset.id }]}
-					style:--dot-color={preset.hex}
-					aria-label={preset.label}
-					aria-pressed={accent === preset.id}
-					title={preset.label}
-					onclick={() => onaccent(preset.id)}
-				></button>
-			{/each}
+			<div class="accent-dots" role="group" aria-label={strings.nav.accent}>
+				{#each ACCENT_PRESETS as preset (preset.id)}
+					<button
+						type="button"
+						class={['accent-dot', { active: accent === preset.id }]}
+						style:--dot-color={preset.hex}
+						aria-label={preset.label}
+						aria-pressed={accent === preset.id}
+						title={preset.label}
+						onclick={() => onaccent(preset.id)}
+					></button>
+				{/each}
+			</div>
+
+			<button
+				type="button"
+				class="lang-btn"
+				onclick={() => onlocale(locale === 'it' ? 'en' : 'it')}
+				aria-label={locale === 'it' ? 'Passa all’inglese' : 'Switch to Italian'}
+				title={locale === 'it' ? 'Switch to English' : 'Passa all’italiano'}
+			>
+				<span>{locale.toUpperCase()}</span>
+			</button>
+
+			<button
+				class="theme-btn"
+				type="button"
+				onclick={() => ontheme(theme === 'dark' ? 'light' : 'dark')}
+				aria-label={themeLabel}
+				title={themeLabel}
+			>
+				<span class="theme-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+				<span>{themeLabel}</span>
+			</button>
+
+			<a class="enceladus-pill" href="/enceladus/">
+				<span>3D</span>
+				<span aria-hidden="true">↗</span>
+			</a>
 		</div>
-
-		<button
-			type="button"
-			class="accent-cycle-mobile"
-			onclick={cycleAccent}
-			aria-label={strings.nav.accent}
-			title={strings.nav.accent}
-		>
-			<span class="active-accent-dot"></span>
-		</button>
-
-		<button
-			type="button"
-			class="lang-btn"
-			onclick={() => onlocale(locale === 'it' ? 'en' : 'it')}
-			aria-label={locale === 'it' ? 'Passa all’inglese' : 'Switch to Italian'}
-			title={locale === 'it' ? 'Switch to English' : 'Passa all’italiano'}
-		>
-			<span>{locale.toUpperCase()}</span>
-		</button>
-
-		<button
-			class="theme-btn"
-			type="button"
-			onclick={() => ontheme(theme === 'dark' ? 'light' : 'dark')}
-			aria-label={themeLabel}
-			title={themeLabel}
-		>
-			<span class="theme-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
-			<span>{themeLabel}</span>
-		</button>
-
-		<a class="enceladus-pill" href="/enceladus/">
-			<span>3D</span>
-			<span aria-hidden="true">↗</span>
-		</a>
 
 		<button
 			class="burger"
@@ -227,6 +213,48 @@
 	</div>
 
 	<div class="panel-footer">
+		<!-- Mobile System Controls: Theme, Language, Command Palette -->
+		<div class="panel-sys-controls">
+			<span class="meta">{locale === 'it' ? 'CONTROLLI' : 'CONTROLS'}</span>
+			<div class="panel-ctrl-row">
+				<button
+					type="button"
+					class="panel-ctrl-btn"
+					onclick={() => onlocale(locale === 'it' ? 'en' : 'it')}
+					aria-label={locale === 'it' ? 'Passa all’inglese' : 'Switch to Italian'}
+				>
+					<span class="ctrl-tag">{locale === 'it' ? 'LINGUA' : 'LANG'}</span>
+					<span class="ctrl-val">{locale.toUpperCase()}</span>
+				</button>
+
+				<button
+					type="button"
+					class="panel-ctrl-btn"
+					onclick={() => ontheme(theme === 'dark' ? 'light' : 'dark')}
+					aria-label={themeLabel}
+				>
+					<span class="ctrl-tag">{locale === 'it' ? 'TEMA' : 'THEME'}</span>
+					<span class="ctrl-val">
+						<span class="theme-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+						{themeLabel}
+					</span>
+				</button>
+
+				<button
+					type="button"
+					class="panel-ctrl-btn"
+					onclick={() => {
+						close();
+						oncmd();
+					}}
+					aria-label="Command Palette"
+				>
+					<span class="ctrl-tag">{locale === 'it' ? 'COMANDI' : 'CMD'}</span>
+					<span class="ctrl-val">⌘K</span>
+				</button>
+			</div>
+		</div>
+
 		<div class="panel-accents">
 			<span class="meta">{strings.nav.accent}</span>
 			<div class="panel-accent-row">
@@ -253,19 +281,81 @@
 
 <!-- Ergonomic One-Handed Mobile Floating Dock -->
 <div class="mobile-dock" aria-label="Quick chapter dock">
-	{#each links.slice(0, 5) as link (link.href)}
-		<a
-			class={['dock-item', { current: active === link.id }]}
-			href={link.href}
-		>
-			<span class="dock-idx">{link.index}</span>
-			<span class="dock-lbl">{link.label}</span>
-		</a>
-	{/each}
-	<button type="button" class="dock-item dock-cmd" onclick={oncmd} aria-label="Command Palette">
-		<span class="dock-idx">SYS</span>
-		<span class="dock-lbl">⌘K</span>
-	</button>
+	<a
+		class={['dock-item', { current: active === 'bio' }]}
+		href="#bio"
+		title={strings.nav.bio}
+		aria-label={strings.nav.bio}
+	>
+		<span class="dock-icon" aria-hidden="true">
+			<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+				<circle cx="12" cy="7" r="4" />
+			</svg>
+		</span>
+		<span class="dock-lbl">{locale === 'it' ? 'Bio' : 'Bio'}</span>
+	</a>
+
+	<a
+		class={['dock-item', { current: active === 'arsenal' }]}
+		href="#arsenal"
+		title={strings.nav.arsenal}
+		aria-label={strings.nav.arsenal}
+	>
+		<span class="dock-icon" aria-hidden="true">
+			<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<polygon points="12 2 2 7 12 12 22 7 12 2" />
+				<polyline points="2 17 12 22 22 17" />
+				<polyline points="2 12 12 17 22 12" />
+			</svg>
+		</span>
+		<span class="dock-lbl">{locale === 'it' ? 'Stack' : 'Stack'}</span>
+	</a>
+
+	<a
+		class={['dock-item', { current: active === 'work' }]}
+		href="#work"
+		title={strings.nav.work}
+		aria-label={strings.nav.work}
+	>
+		<span class="dock-icon" aria-hidden="true">
+			<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+				<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+			</svg>
+		</span>
+		<span class="dock-lbl">{locale === 'it' ? 'Carriera' : 'Career'}</span>
+	</a>
+
+	<a
+		class={['dock-item', { current: active === 'projects' }]}
+		href="#projects"
+		title={strings.nav.projects}
+		aria-label={strings.nav.projects}
+	>
+		<span class="dock-icon" aria-hidden="true">
+			<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<polyline points="16 18 22 12 16 6" />
+				<polyline points="8 6 2 12 8 18" />
+			</svg>
+		</span>
+		<span class="dock-lbl">{locale === 'it' ? 'Progetti' : 'Projects'}</span>
+	</a>
+
+	<a
+		class={['dock-item', { current: active === 'contact' }]}
+		href="#contact"
+		title={strings.nav.contact}
+		aria-label={strings.nav.contact}
+	>
+		<span class="dock-icon" aria-hidden="true">
+			<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+				<polyline points="22,6 12,13 2,6" />
+			</svg>
+		</span>
+		<span class="dock-lbl">{locale === 'it' ? 'Contatti' : 'Contact'}</span>
+	</a>
 </div>
 
 <style>
@@ -420,6 +510,12 @@
 		background: var(--surface-2);
 	}
 
+	.desktop-tools {
+		display: none;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
 	.accent-dots {
 		display: none;
 		align-items: center;
@@ -446,25 +542,6 @@
 	.accent-dot.active {
 		opacity: 1;
 		transform: scale(1.22);
-	}
-
-	.accent-cycle-mobile {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 2rem;
-		height: 2rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface-1);
-	}
-
-	.active-accent-dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		background: var(--accent);
-		box-shadow: 0 0 8px var(--accent);
 	}
 
 	.burger {
@@ -590,6 +667,57 @@
 		padding-top: var(--space-4);
 	}
 
+	.panel-sys-controls {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.panel-ctrl-row {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.4rem;
+	}
+
+	.panel-ctrl-btn {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		min-height: 3.4rem;
+		padding: 0.55rem 0.4rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--surface-1);
+		font-family: var(--font-mono);
+		text-transform: uppercase;
+		text-align: center;
+		cursor: pointer;
+		transition:
+			border-color var(--motion-fast) var(--ease),
+			background var(--motion-fast) var(--ease);
+	}
+
+	.panel-ctrl-btn:hover {
+		border-color: var(--accent);
+		background: var(--surface-2);
+	}
+
+	.ctrl-tag {
+		font-size: 0.54rem;
+		letter-spacing: 0.1em;
+		color: var(--ink-4);
+	}
+
+	.ctrl-val {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-size: 0.74rem;
+		font-weight: 600;
+		color: var(--ink-1);
+	}
+
 	.panel-accents {
 		display: grid;
 		gap: var(--space-2);
@@ -651,21 +779,29 @@
 		z-index: 38;
 		display: flex;
 		align-items: center;
-		gap: 0.2rem;
-		padding: 0.3rem 0.4rem;
+		gap: 0.15rem;
+		padding: 0.28rem 0.4rem;
 		border: 1px solid var(--line-strong);
 		border-radius: 999px;
-		background: color-mix(in srgb, var(--paper) 88%, transparent);
-		backdrop-filter: blur(16px);
+		background: color-mix(in srgb, var(--paper) 90%, transparent);
+		backdrop-filter: blur(18px);
 		box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65);
-		max-width: calc(100vw - 1.5rem);
+		max-width: calc(100vw - 1rem);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.mobile-dock::-webkit-scrollbar {
+		display: none;
 	}
 
 	.dock-item {
-		display: grid;
-		justify-items: center;
-		gap: 0.05rem;
-		padding: 0.32rem 0.58rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.18rem;
+		padding: 0.28rem 0.5rem;
 		border-radius: 999px;
 		text-decoration: none;
 		color: var(--ink-3);
@@ -675,17 +811,24 @@
 			color var(--motion-fast) var(--ease);
 	}
 
-	.dock-idx {
-		font-size: 0.5rem;
-		letter-spacing: 0.08em;
-		color: var(--ink-4);
+	.dock-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		line-height: 1;
+		color: var(--ink-3);
+		transition:
+			color var(--motion-fast) var(--ease),
+			transform var(--motion-fast) var(--ease);
 	}
 
 	.dock-lbl {
-		font-size: 0.6rem;
+		font-size: 0.5rem;
 		font-weight: 600;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.05em;
 		text-transform: uppercase;
+		white-space: nowrap;
+		line-height: 1;
 	}
 
 	.dock-item.current {
@@ -693,30 +836,28 @@
 		color: var(--ink-1);
 	}
 
-	.dock-item.current .dock-idx {
+	.dock-item.current .dock-icon {
 		color: var(--accent);
+		transform: scale(1.1);
 	}
 
-	.dock-cmd {
-		border-left: 1px solid var(--line);
-		color: var(--accent);
+	.dock-item.current .dock-lbl {
+		color: var(--ink-1);
 	}
 
-	@media (min-width: 720px) {
-		.accent-dots {
+	@media (min-width: 1120px) {
+		.desktop-tools {
 			display: inline-flex;
 		}
 
-		.accent-cycle-mobile {
-			display: none;
+		.accent-dots {
+			display: inline-flex;
 		}
 
 		.enceladus-pill {
 			display: inline-flex;
 		}
-	}
 
-	@media (min-width: 1120px) {
 		.links {
 			display: flex;
 		}

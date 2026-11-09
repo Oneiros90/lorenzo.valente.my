@@ -246,9 +246,14 @@
 <section id="portal" class="section portal-section" {@attach scrollScene()}>
 	<SectionHead index={strings.portal.index} kicker={strings.portal.kicker}>
 		{#snippet right()}
-			<span class="portal-badge meta">
+			<span class="portal-badge meta" title={strings.portal.badge} aria-label={strings.portal.badge}>
 				<span class="pulse" aria-hidden="true"></span>
-				{strings.portal.badge}
+				<svg class="portal-badge-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<polygon points="12 2 2 7 12 12 22 7 12 2" />
+					<polyline points="2 17 12 22 22 17" />
+					<polyline points="2 12 12 17 22 12" />
+				</svg>
+				<span class="portal-badge-text">{strings.portal.badge}</span>
 			</span>
 		{/snippet}
 	</SectionHead>
@@ -287,12 +292,26 @@
 	.portal-badge {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
-		padding: 0.35rem 0.7rem;
+		gap: 0.35rem;
+		min-height: 1.85rem;
+		padding: 0.28rem 0.55rem;
 		border: 1px solid var(--accent-line);
 		border-radius: var(--radius);
 		background: var(--accent-soft);
 		color: var(--accent);
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.portal-badge-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.portal-badge-text {
+		display: none;
 	}
 
 	.pulse {
@@ -301,6 +320,18 @@
 		border-radius: 50%;
 		background: var(--accent);
 		box-shadow: 0 0 8px var(--accent);
+		flex-shrink: 0;
+	}
+
+	@media (min-width: 640px) {
+		.portal-badge {
+			gap: 0.45rem;
+			padding: 0.35rem 0.7rem;
+		}
+
+		.portal-badge-text {
+			display: inline;
+		}
 	}
 
 	.portal-frame {

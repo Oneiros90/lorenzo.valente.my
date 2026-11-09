@@ -46,7 +46,7 @@
 
 <section id="arsenal" class="section arsenal-section" {@attach scrollScene()}>
 	<SectionHead index={strings.arsenal.index} kicker={strings.arsenal.kicker}>
-		<span class="meta">04 DOMAINS · 36+ TECH</span>
+		<span class="arsenal-badge meta"><span class="domains-count">04 DOMAINS · </span>36+ TECH</span>
 	</SectionHead>
 
 	<p class="arsenal-lead">{strings.arsenal.headline}</p>
@@ -421,6 +421,12 @@
 		.radar-panel {
 			position: sticky;
 			top: calc(var(--nav-h) + var(--space-3));
+		}
+	}
+
+	@media (max-width: 639px) {
+		.domains-count {
+			display: none;
 		}
 	}
 </style>
