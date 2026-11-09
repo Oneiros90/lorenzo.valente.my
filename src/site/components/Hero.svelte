@@ -1,11 +1,13 @@
 <script lang="ts">
-	import type { SiteLocaleData } from '$lib/i18n';
-	import { scrollScene } from '../lib/scroll';
-	import type { Theme } from '../lib/theme';
-	import CanvasGate from './CanvasGate.svelte';
-	import Portrait from './Portrait.svelte';
-	import PretextField from './PretextField.svelte';
-	import SectionHead from './SectionHead.svelte';
+	import { onDestroy, onMount } from "svelte";
+	import type { Attachment } from "svelte/attachments";
+	import type { SiteLocaleData } from "$lib/i18n";
+	import type { CompanyConfig } from "$lib/webgl/types";
+	import { prefersReducedMotion } from "../lib/capabilities";
+	import { scrollScene } from "../lib/scroll";
+	import type { Theme } from "../lib/theme";
+	import Portrait from "./Portrait.svelte";
+	import SectionHead from "./SectionHead.svelte";
 
 	interface Props {
 		strings: SiteLocaleData;
@@ -17,72 +19,361 @@
 		place: string;
 		workplace: string;
 		theme: Theme;
+		companies?: CompanyConfig[];
+		githubProjectCount?: number;
 	}
 
-	let { strings, name, role, description, cvUrl, born, place, workplace, theme }: Props = $props();
+	let {
+		strings,
+		name,
+		role,
+		description,
+		cvUrl,
+		born,
+		place,
+		workplace,
+		theme,
+		companies = [],
+		githubProjectCount = 0,
+	}: Props = $props();
+
+	// Dynamic Executive Metrics
+	const startYear = $derived.by(() => {
+		if (companies.length > 0) {
+			const years = companies
+				.map((c) => {
+					const m = (c.period?.en || c.period?.it || "").match(/\d{4}/);
+					return m ? parseInt(m[0], 10) : 2013;
+				})
+				.filter((y) => !isNaN(y) && y >= 2000);
+			if (years.length > 0) return Math.min(...years);
+		}
+		return 2013;
+	});
+
+	const yearsOfExperience = $derived(
+		Math.max(1, new Date().getFullYear() - startYear)
+	);
+
+	const studiosCount = $derived.by(() => {
+		const count = companies.length || 5;
+		return count < 10 ? `0${count}` : String(count);
+	});
+
+	const companyProjectsCount = $derived(
+		companies.reduce(
+			(acc, c) => acc + (c.projects ? c.projects.length : 0),
+			0
+		)
+	);
+
+	const totalShipped = $derived(
+		companyProjectsCount + githubProjectCount
+	);
+
+	const TARGET_PLATFORMS = [
+		"PC",
+		"PS5",
+		"Xbox",
+		"VR",
+		"AR",
+		"Mobile",
+		"Web",
+	];
+	const platformsCount = $derived(
+		TARGET_PLATFORMS.length < 10
+			? `0${TARGET_PLATFORMS.length}`
+			: String(TARGET_PLATFORMS.length)
+	);
+	const platformsTitle = TARGET_PLATFORMS.join(" · ");
 
 	const nameParts = $derived(name.trim().split(/\s+/).filter(Boolean));
 
-	const decryptColor = $derived.by(() => {
-		void theme;
-		return getComputedStyle(document.documentElement).getPropertyValue('--ink-1').trim();
+	// Interactive Cipher on Hero Name
+	const CIPHER_POOL = "0123456789ABCDEF∆∑λΩΨΞ#/_*+<>[]{}";
+	let cipherStep = $state(0);
+	let hoveredChar = $state<string | null>(null);
+	let cipherTimer: ReturnType<typeof setInterval> | null = null;
+
+	function triggerCipherWave() {
+		if (prefersReducedMotion()) return;
+		cipherStep = 1;
+		if (cipherTimer) clearInterval(cipherTimer);
+		cipherTimer = setInterval(() => {
+			cipherStep += 1;
+			if (cipherStep > 18) {
+				cipherStep = 0;
+				if (cipherTimer) clearInterval(cipherTimer);
+				cipherTimer = null;
+			}
+		}, 42);
+	}
+
+	function displayChar(
+		ch: string,
+		wordIdx: number,
+		charIdx: number,
+		step: number,
+		hovered: string | null,
+	): string {
+		const id = `${wordIdx}-${charIdx}`;
+		if (hovered === id && !prefersReducedMotion()) {
+			return CIPHER_POOL[
+				(charIdx * 7 + Math.floor(performance.now() / 55)) %
+					CIPHER_POOL.length
+			];
+		}
+		if (step === 0) return ch;
+		const threshold = wordIdx * 4 + charIdx + 3;
+		if (step >= threshold) return ch;
+		return CIPHER_POOL[
+			(wordIdx * 13 + charIdx * 5 + step * 3) % CIPHER_POOL.length
+		];
+	}
+
+	// Live Turin local clock
+	let localClock = $state("");
+	function updateClock() {
+		try {
+			localClock = new Intl.DateTimeFormat("it-IT", {
+				timeZone: "Europe/Rome",
+				hour: "2-digit",
+				minute: "2-digit",
+				second: "2-digit",
+			}).format(new Date());
+		} catch {
+			localClock = new Date().toLocaleTimeString();
+		}
+	}
+
+	onMount(() => {
+		updateClock();
+		const id = setInterval(updateClock, 1000);
+		triggerCipherWave();
+		return () => {
+			clearInterval(id);
+			if (cipherTimer) clearInterval(cipherTimer);
+		};
 	});
-	const decryptBg = $derived.by(() => {
-		void theme;
-		return getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+
+	// Interactive Background Vector Field Canvas
+	const bgFieldAttach: Attachment<HTMLCanvasElement> = (el) => {
+		const ctx = el.getContext("2d");
+		if (!ctx) return;
+		const context = ctx;
+
+		let raf = 0;
+		let disposed = false;
+		let px = -9999;
+		let py = -9999;
+
+		function resize() {
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			const w = Math.max(1, el.clientWidth);
+			const h = Math.max(1, el.clientHeight);
+			if (
+				el.width !== Math.round(w * dpr) ||
+				el.height !== Math.round(h * dpr)
+			) {
+				el.width = Math.round(w * dpr);
+				el.height = Math.round(h * dpr);
+			}
+		}
+
+		function onMove(e: PointerEvent) {
+			const r = el.getBoundingClientRect();
+			px = e.clientX - r.left;
+			py = e.clientY - r.top;
+		}
+
+		function draw(now: number) {
+			if (disposed) return;
+			resize();
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			const w = el.clientWidth;
+			const h = el.clientHeight;
+			context.setTransform(dpr, 0, 0, dpr, 0, 0);
+			context.clearRect(0, 0, w, h);
+
+			const cs = getComputedStyle(document.documentElement);
+			const accent = cs.getPropertyValue("--accent").trim() || "#e89b3c";
+			const ink = cs.getPropertyValue("--ink-4").trim() || "#70685f";
+
+			const step = w < 640 ? 44 : 52;
+			const cols = Math.ceil(w / step);
+			const rows = Math.ceil(h / step);
+			const t = now * 0.0007;
+
+			for (let r = 0; r <= rows; r++) {
+				for (let c = 0; c <= cols; c++) {
+					const gx = c * step;
+					const gy = r * step;
+					const dx = gx - px;
+					const dy = gy - py;
+					const dist = Math.hypot(dx, dy);
+					const influence = Math.max(0, 1 - dist / 260);
+					const angle =
+						Math.sin(c * 0.28 + t) * 0.8 +
+						Math.cos(r * 0.32 - t * 0.8) * 0.8 +
+						influence * Math.atan2(dy, dx);
+
+					const len = 5 + influence * 9;
+					const x2 = gx + Math.cos(angle) * len;
+					const y2 = gy + Math.sin(angle) * len;
+
+					context.beginPath();
+					context.moveTo(gx, gy);
+					context.lineTo(x2, y2);
+					context.strokeStyle = influence > 0.15 ? accent : ink;
+					context.globalAlpha =
+						influence > 0.15 ? 0.15 + influence * 0.45 : 0.11;
+					context.lineWidth = influence > 0.15 ? 1.3 : 0.8;
+					context.stroke();
+				}
+			}
+
+			if (!prefersReducedMotion()) {
+				raf = requestAnimationFrame(draw);
+			}
+		}
+
+		window.addEventListener("pointermove", onMove, { passive: true });
+		raf = requestAnimationFrame(draw);
+
+		return () => {
+			disposed = true;
+			cancelAnimationFrame(raf);
+			window.removeEventListener("pointermove", onMove);
+		};
+	};
+
+	onDestroy(() => {
+		if (cipherTimer) clearInterval(cipherTimer);
 	});
 </script>
 
 <section id="bio" class="section hero" {@attach scrollScene()}>
+	<canvas class="hero-bg-field" aria-hidden="true" {@attach bgFieldAttach}
+	></canvas>
+
 	<div class="hero-frame">
-		<SectionHead index={strings.bio.index} kicker={strings.bio.kicker} />
+		<SectionHead index={strings.bio.index} kicker={strings.bio.kicker}>
+			<span class="coords-pill meta">{place} · 45°04′N 07°41′E</span>
+		</SectionHead>
+
 		<div class="opening editorial-grid">
 			<div class="copy">
-				<div class="nameplate">
-					<CanvasGate
-						class="hero-decrypt"
-						kind="decrypt"
-						color={decryptColor}
-						background={decryptBg}
-						radius={320}
-						passthrough={0.12}
-						scramble={0.08}
-					>
-						<h1 class="name">
-							{#each nameParts as part (part)}
-								<PretextField text={part} tag="span" orbs={false} />
-							{/each}
-						</h1>
-					</CanvasGate>
+				<div
+					class="nameplate"
+					role="presentation"
+					onpointerenter={triggerCipherWave}
+				>
+					<h1 class="name" aria-label={name}>
+						{#each nameParts as part, wIdx (part)}
+							<span class="name-word" aria-hidden="true">
+								{#each part.split("") as ch, cIdx (`${wIdx}-${cIdx}`)}
+									<span
+										role="presentation"
+										class={[
+											"char",
+											{ decrypting: cipherStep > 0 },
+										]}
+										onpointerenter={() =>
+											(hoveredChar = `${wIdx}-${cIdx}`)}
+										onpointerleave={() =>
+											(hoveredChar = null)}
+									>
+										{displayChar(
+											ch,
+											wIdx,
+											cIdx,
+											cipherStep,
+											hoveredChar,
+										)}
+									</span>
+								{/each}
+							</span>
+						{/each}
+					</h1>
 				</div>
-				<aside class="rail" aria-label={strings.bio.kicker}>
-					<div class="rail-row primary">
-						<span class="rail-label">{strings.bio.role}</span>
-						<PretextField text={role} tag="p" orbs={false} />
+
+				<!-- Executive Metrics Strip -->
+				<div class="metrics-grid">
+					<div class="metric-card technical-frame">
+						<strong class="metric-val">{yearsOfExperience}<span>+</span></strong>
+						<span class="meta">{strings.bio.metrics.years}</span>
 					</div>
-					<div class="rail-row">
-						<span class="rail-label">{strings.bio.born}</span>
-						<PretextField text={born} tag="span" orbs={false} />
+					<div class="metric-card technical-frame">
+						<strong class="metric-val">{studiosCount}</strong>
+						<span class="meta">{strings.bio.metrics.studios}</span>
 					</div>
-					<div class="rail-row">
-						<span class="rail-label">{strings.bio.place}</span>
-						<PretextField text={place} tag="span" orbs={false} />
+					<div class="metric-card technical-frame">
+						<strong class="metric-val">{totalShipped}<span>+</span></strong>
+						<span class="meta">{strings.bio.metrics.shipped}</span>
 					</div>
-					<div class="rail-row">
-						<span class="rail-label">{strings.bio.workplace}</span>
-						<PretextField text={workplace} tag="span" orbs={false} />
+					<div
+						class="metric-card technical-frame"
+						title={platformsTitle}
+					>
+						<strong class="metric-val">{platformsCount}</strong>
+						<span class="meta">{strings.bio.metrics.platforms}</span>
 					</div>
-					<a class="cv-link" href={cvUrl} target="_blank" rel="noopener">
-						<PretextField text={strings.bio.cv} tag="span" orbs={false} />
-						<span aria-hidden="true">↗</span>
-					</a>
-				</aside>
-				<div class="lede">
-					<PretextField text={description} tag="p" orbs={false} />
+				</div>
+
+				<!-- Clean, Stable Editorial Biography Card -->
+				<div class="lede-card technical-frame">
+					<p class="bio-text">{description}</p>
+				</div>
+
+				<!-- Telemetry Rail & Primary Actions -->
+				<div class="dossier-grid">
+					<aside
+						class="rail technical-frame"
+						aria-label={strings.bio.kicker}
+					>
+						<div class="rail-row primary">
+							<span class="rail-label">{strings.bio.role}</span>
+							<span class="rail-val accent-text">{role}</span>
+						</div>
+						<div class="rail-row">
+							<span class="rail-label">{strings.bio.place}</span>
+							<span class="rail-val">{place} · {workplace}</span>
+						</div>
+						<div class="rail-row">
+							<span class="rail-label">{strings.bio.born}</span>
+							<span class="rail-val">{born} · ID 2308-LV</span>
+						</div>
+						<div class="rail-row">
+							<span class="rail-label"
+								>{strings.bio.localtime}</span
+							>
+							<span class="rail-val tabular"
+								>{localClock || "—"} CET</span
+							>
+						</div>
+					</aside>
+
+					<div class="cta-cluster">
+						<a
+							class="btn btn-accent"
+							href={cvUrl}
+							target="_blank"
+							rel="noopener"
+						>
+							<span>{strings.bio.cv}</span>
+							<span aria-hidden="true">↗</span>
+						</a>
+						<a class="btn btn-ghost" href="/enceladus/">
+							<span class="cube-icon" aria-hidden="true">◈</span>
+							<span>{strings.bio.enter3d}</span>
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
 				</div>
 			</div>
+
 			<div class="portrait-layer">
-				<Portrait />
+				<Portrait labels={strings.bio.portraitModes} />
 			</div>
 		</div>
 	</div>
@@ -90,9 +381,9 @@
 
 <style>
 	.hero {
-		min-height: 100svh;
-		padding-top: calc(var(--nav-h) + var(--space-3));
-		padding-bottom: var(--space-5);
+		position: relative;
+		padding-top: calc(var(--nav-h) + clamp(1.5rem, 2.8vw, 2.5rem));
+		padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
 		border-top: 0;
 		overflow: clip;
 	}
@@ -102,105 +393,158 @@
 		display: none;
 	}
 
-	.hero-frame {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		min-height: calc(100svh - var(--nav-h) - var(--space-5));
+	.hero-bg-field {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		z-index: 0;
 	}
 
-	.hero-frame :global(.section-head) {
-		margin-bottom: var(--space-4);
+	.hero-frame {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.coords-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.24rem 0.68rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface-1);
+		color: var(--ink-2);
+		font-size: 0.64rem;
+		letter-spacing: 0.1em;
 	}
 
 	.opening {
 		position: relative;
-		flex: 1;
 		align-items: start;
 		align-content: start;
+		gap: var(--space-4);
 	}
 
 	.copy {
-		display: contents;
-	}
-
-	.nameplate {
-		position: relative;
 		grid-column: 1 / -1;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
 		min-width: 0;
 		z-index: 3;
 	}
 
-	.portrait-layer {
+	.nameplate {
 		position: relative;
-		z-index: 1;
-		grid-column: 1 / -1;
-		grid-row: 2;
-		width: min(72vw, 22rem);
 		min-width: 0;
-		justify-self: center;
-		pointer-events: none;
-	}
-
-	.nameplate :global(.hero-decrypt),
-	.nameplate :global(.hero-decrypt *) {
-		overflow: visible !important;
 	}
 
 	.name {
 		display: flex;
 		flex-direction: column;
-		align-items: stretch;
-		font-size: clamp(3.1rem, 14vw, 5.5rem);
-		font-weight: 500;
-		letter-spacing: -0.075em;
-		line-height: 0.77;
+		align-items: flex-start;
+		font-size: clamp(3.3rem, 13.5vw, 5.8rem);
+		font-weight: 600;
+		letter-spacing: -0.065em;
+		line-height: 0.82;
 		margin: 0;
-		overflow: visible;
 		text-transform: uppercase;
+		user-select: none;
 	}
 
-	.name :global(.pretext) {
-		display: block;
+	.name-word {
+		display: inline-flex;
 		white-space: nowrap;
 	}
 
-	.rail {
-		grid-column: 1 / -1;
-		z-index: 3;
-		display: grid;
-		border-top: 1px solid var(--line);
+	.char {
+		display: inline-block;
+		transition:
+			color 120ms var(--ease),
+			transform 120ms var(--ease);
 	}
 
-	.lede {
-		grid-column: 1 / -1;
-		z-index: 3;
+	.char:hover {
+		color: var(--accent);
+		transform: translateY(-3px);
+	}
+
+	.char.decrypting {
+		color: var(--ink-1);
+	}
+
+	/* Metrics Strip */
+	.metrics-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-2);
+	}
+
+	.metric-card {
+		padding: 0.95rem 1.15rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		background: var(--surface-1);
+	}
+
+	.metric-val {
+		font-size: clamp(1.5rem, 3vw, 2.2rem);
+		font-weight: 600;
+		letter-spacing: -0.05em;
+		line-height: 1;
+		color: var(--ink-1);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.metric-val span {
+		color: var(--accent);
+	}
+
+	/* Clean Biography Card */
+	.lede-card {
+		padding: 1.15rem 1.35rem;
+		background: var(--surface-1);
+	}
+
+	.bio-text {
+		margin: 0;
 		font-family: var(--font-serif);
-		font-size: clamp(1.05rem, 1.7vw, 1.45rem);
-		line-height: 1.35;
-		color: var(--ink-2);
-		max-width: 46ch;
-		text-wrap: pretty;
-		hyphens: none;
+		font-size: clamp(1rem, 1.35vw, 1.18rem);
+		line-height: 1.55;
+		color: var(--ink-1);
 	}
 
-	.rail-row,
-	.cv-link {
+	/* Dossier & Actions */
+	.dossier-grid {
 		display: grid;
-		grid-template-columns: minmax(9.5rem, 0.42fr) 1fr;
 		gap: var(--space-3);
+	}
+
+	.rail {
+		display: grid;
+		padding: 0.45rem 1.15rem;
+		background: var(--surface-1);
+	}
+
+	.rail-row {
+		display: grid;
+		grid-template-columns: minmax(6.5rem, 0.36fr) 1fr;
+		gap: var(--space-2);
 		align-items: center;
-		min-height: 2.75rem;
+		min-height: 2.25rem;
 		border-bottom: 1px solid var(--line);
 		font-family: var(--font-mono);
 		font-size: 0.68rem;
-		letter-spacing: 0.08em;
+		letter-spacing: 0.07em;
 		text-transform: uppercase;
 	}
 
-	.rail-row :global(p),
-	.rail-row :global(span) {
-		margin: 0;
+	.rail-row:last-child {
+		border-bottom: 0;
 	}
 
 	.rail-label {
@@ -208,127 +552,87 @@
 		white-space: nowrap;
 	}
 
-	.rail-row.primary {
+	.rail-val {
 		color: var(--ink-2);
 	}
 
-	.cv-link {
-		grid-template-columns: 1fr auto;
-		color: var(--ink-1);
-		text-decoration: none;
+	.accent-text {
+		color: var(--accent);
+		font-weight: 500;
 	}
 
-	.cv-link:hover span:last-child {
-		transform: translate(2px, -2px);
+	.tabular {
+		font-variant-numeric: tabular-nums;
 	}
 
-	@media (min-width: 900px) {
-		.hero {
-			min-height: 100svh;
-			overflow: visible;
-		}
+	.cta-cluster {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
 
-		.hero-frame {
-			min-height: calc(100svh - var(--nav-h) - var(--space-4));
-		}
+	.cta-cluster .btn {
+		flex: 1 1 12rem;
+	}
 
-		.hero-frame :global(.section-head) {
-			margin-bottom: var(--space-5);
-		}
+	.cube-icon {
+		color: var(--accent);
+	}
 
+	.portrait-layer {
+		position: relative;
+		z-index: 2;
+		grid-column: 1 / -1;
+		width: min(88vw, 25rem);
+		justify-self: center;
+	}
+
+	@media (min-width: 640px) {
+		.metrics-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 960px) {
 		.opening {
 			align-items: stretch;
-			align-content: stretch;
-			grid-template-rows: minmax(0, 1fr);
 		}
 
 		.copy {
-			display: flex;
-			flex-direction: column;
 			grid-column: 1 / 8;
 			grid-row: 1;
-			min-width: 0;
-			justify-content: center;
-			gap: var(--space-4);
-			padding-right: var(--grid-gap);
-		}
-
-		.nameplate,
-		.rail,
-		.lede {
-			grid-column: auto;
-			grid-row: auto;
+			justify-content: flex-start;
+			padding-right: var(--space-3);
 		}
 
 		.name {
-			font-size: clamp(6rem, 11.4vw, 12.8rem);
-			line-height: 0.74;
+			font-size: clamp(4.6rem, 7.6vw, 8.2rem);
+			line-height: 0.82;
 		}
 
 		.portrait-layer {
 			grid-column: 8 / 13;
 			grid-row: 1;
-			width: auto;
+			width: 100%;
 			height: 100%;
-			min-height: 0;
-			margin: 0;
 			justify-self: stretch;
 			align-self: stretch;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-		}
-
-		.portrait-layer :global(.portrait) {
-			width: 100%;
-			height: 100%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-		}
-
-		.portrait-layer :global(svg) {
-			width: 100%;
-			height: auto;
-			max-height: 100%;
-		}
-
-		.lede {
-			padding-top: 0;
-			max-width: 42ch;
 		}
 	}
 
-	@media (min-width: 1400px) {
-		.copy {
-			grid-column: 1 / 7;
+	@media (min-width: 1360px) {
+		.dossier-grid {
+			grid-template-columns: 1.25fr 0.95fr;
+			align-items: stretch;
 		}
 
-		.portrait-layer {
-			grid-column: 7 / 13;
-		}
-	}
-
-	@media (min-width: 900px) and (max-height: 820px) {
-		.hero-frame :global(.section-head) {
-			margin-bottom: var(--space-3);
+		.cta-cluster {
+			flex-direction: column;
+			justify-content: center;
 		}
 
-		.copy {
-			gap: var(--space-3);
-		}
-
-		.name {
-			font-size: clamp(4.6rem, 16vh, 9.5rem);
-		}
-
-		.rail-row,
-		.cv-link {
-			min-height: 2.35rem;
-		}
-
-		.lede {
-			margin-top: 0;
+		.cta-cluster .btn {
+			flex: 1;
 		}
 	}
 </style>

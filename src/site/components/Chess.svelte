@@ -40,6 +40,15 @@
 		return total ? Math.round((tc.wins / total) * 100) : 0;
 	}
 
+	function wdlPercentages(tc: ChessTimeControl) {
+		const total = gamesPlayed(tc) || 1;
+		return {
+			w: (tc.wins / total) * 100,
+			d: (tc.draws / total) * 100,
+			l: (tc.losses / total) * 100
+		};
+	}
+
 	function titleFor(id: ChessTimeControl['id']) {
 		return strings.chess[id];
 	}
@@ -50,16 +59,28 @@
 </script>
 
 <section id="chess" class="section chess-section" {@attach scrollScene()}>
-	<SectionHead index={strings.chess.index} kicker={strings.chess.kicker} />
+	<SectionHead index={strings.chess.index} kicker={strings.chess.kicker}>
+		{#snippet right()}
+			{#if chess.url}
+				<a class="chess-profile-pill meta" href={chess.url} target="_blank" rel="noopener">
+					<span class="live-dot" aria-hidden="true"></span>
+					<span>@{chess.username}</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+			{/if}
+		{/snippet}
+	</SectionHead>
 
 	<div class="poster technical-frame">
 		<div class="poster-head meta">
 			<PretextField text={strings.chess.poster} tag="span" orbs={false} />
-			<span>@{chess.username}</span>
+			<span>CHESS.COM LIVE TELEMETRY // @{chess.username}</span>
 		</div>
-		<div class="mark-wrap">
+
+		<div class="mark-wrap" aria-hidden="true">
 			<ChessMark />
 		</div>
+
 		<div class="body" aria-live="polite" aria-busy={pending}>
 			{#if error}
 				<p class="status">{strings.chess.error}</p>
@@ -81,22 +102,42 @@
 				<div class="ratings">
 					{#each chess.timeControls as tc (tc.id)}
 						{@const spark = sparkPaths(tc.spark)}
+						{@const wdl = wdlPercentages(tc)}
 						<article class="rating technical-frame">
 							<div class="rating-head">
-								<span class="meta">{titleFor(tc.id)}</span>
-								<span class="meta">{tc.id.toUpperCase()}</span>
+								<span class="tc-title meta">{titleFor(tc.id)}</span>
+								<span class="tc-badge meta">{tc.id.toUpperCase()}</span>
 							</div>
-							<b class="elo">{elo(tc.rating)}</b>
+
+							<div class="elo-row">
+								<b class="elo">{elo(tc.rating)}</b>
+								<span class="peak-badge meta">{strings.chess.best} {elo(tc.best)}</span>
+							</div>
+
 							{#if spark.line}
 								<svg class="spark" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true">
 									<path class="spark-area" d={spark.area} />
 									<path class="spark-line" d={spark.line} />
 								</svg>
 							{/if}
+
+							<!-- Win / Draw / Loss segmented visual telemetry bar -->
+							<div class="wdl-block">
+								<div class="wdl-bar" aria-hidden="true">
+									<span class="wdl-w" style:width={`${wdl.w.toFixed(1)}%`}></span>
+									<span class="wdl-d" style:width={`${wdl.d.toFixed(1)}%`}></span>
+									<span class="wdl-l" style:width={`${wdl.l.toFixed(1)}%`}></span>
+								</div>
+								<div class="wdl-legend meta">
+									<span class="w-txt">{tc.wins}W</span>
+									<span class="d-txt">{tc.draws}D</span>
+									<span class="l-txt">{tc.losses}L</span>
+								</div>
+							</div>
+
 							<div class="facts meta">
-								<span>{strings.chess.best} {elo(tc.best)}</span>
-								<span>{strings.chess.games} {gamesPlayed(tc)}</span>
-								<span>{strings.chess.winRate} {winRate(tc)}%</span>
+								<span>{strings.chess.games} <b>{gamesPlayed(tc)}</b></span>
+								<span>{strings.chess.winRate} <b>{winRate(tc)}%</b></span>
 							</div>
 						</article>
 					{/each}
@@ -106,11 +147,26 @@
 					<div class="last">
 						<span class="meta">{strings.chess.lastGame}</span>
 						{#if chess.lastGameUrl && lastGame}
-							<a href={chess.lastGameUrl} target="_blank" rel="noopener">{lastGame}</a>
+							<a class="last-game-link" href={chess.lastGameUrl} target="_blank" rel="noopener">
+								<span
+									class={[
+										'result-dot',
+										{
+											win: chess.lastGameResult === 'win',
+											draw: chess.lastGameResult === 'draw',
+											loss: chess.lastGameResult === 'loss'
+										}
+									]}
+									aria-hidden="true"
+								></span>
+								<span>{lastGame}</span>
+								<span aria-hidden="true">↗</span>
+							</a>
 						{:else}
 							<span>{lastGame || strings.chess.empty}</span>
 						{/if}
 					</div>
+
 					<dl class="profile-data meta">
 						{#if chess.followers != null}
 							<div><dt>{strings.chess.followers}</dt><dd>{chess.followers}</dd></div>
@@ -127,7 +183,7 @@
 
 			{#if chess.url}
 				<a class="profile-link" href={chess.url} target="_blank" rel="noopener">
-					{strings.chess.profile}
+					<span>{strings.chess.profile}</span>
 					<span aria-hidden="true">↗</span>
 				</a>
 			{/if}
@@ -137,14 +193,41 @@
 
 <style>
 	.chess-section {
-		min-height: 110vh;
 		overflow: clip;
+	}
+
+	.chess-profile-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.38rem 0.75rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface-1);
+		text-decoration: none;
+		color: var(--ink-1);
+		transition:
+			border-color var(--motion-fast) var(--ease),
+			background var(--motion-fast) var(--ease);
+	}
+
+	.chess-profile-pill:hover {
+		border-color: var(--accent);
+		background: var(--accent-soft);
+	}
+
+	.live-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: #10b981;
+		box-shadow: 0 0 8px #10b981;
 	}
 
 	.poster {
 		position: relative;
-		min-height: 70vh;
 		padding: var(--space-4);
+		background: var(--surface-1);
 		overflow: hidden;
 	}
 
@@ -152,21 +235,23 @@
 		position: relative;
 		z-index: 3;
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: var(--space-3);
+		gap: var(--space-2);
 		padding-bottom: var(--space-3);
 		border-bottom: 1px solid var(--line);
 	}
 
 	.mark-wrap {
 		position: absolute;
-		top: 10%;
-		right: -18%;
+		top: 8%;
+		right: -12%;
 		z-index: 0;
-		width: min(85vw, 62rem);
-		opacity: 0.2;
+		width: min(75vw, 54rem);
+		opacity: 0.14;
 		transform: translate3d(0, var(--scene-y-reverse), 0) rotate(-4deg);
 		will-change: transform;
+		pointer-events: none;
 	}
 
 	.mark-wrap :global(.mark) {
@@ -178,78 +263,186 @@
 		position: relative;
 		z-index: 2;
 		min-width: 0;
-		padding-top: var(--space-6);
+		padding-top: var(--space-4);
 	}
 
 	.ratings {
 		display: grid;
 		gap: var(--space-3);
-		margin-bottom: var(--space-6);
+		margin-bottom: var(--space-5);
 	}
 
 	.rating {
 		display: grid;
-		grid-template-rows: auto 1fr auto auto;
 		gap: var(--space-3);
-		min-height: 18rem;
 		padding: var(--space-4);
-		background: color-mix(in srgb, var(--paper) 88%, transparent);
+		background: color-mix(in srgb, var(--paper) 90%, transparent);
+		backdrop-filter: blur(8px);
+		transition:
+			border-color var(--motion-fast) var(--ease),
+			transform var(--motion-fast) var(--ease);
+	}
+
+	.rating:hover {
+		border-color: var(--accent-line);
+		transform: translateY(-2px);
 	}
 
 	.rating-head {
 		display: flex;
 		justify-content: space-between;
-		gap: var(--space-3);
+		align-items: center;
+		gap: var(--space-2);
+	}
+
+	.tc-badge {
+		padding: 0.16rem 0.45rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		color: var(--accent);
+		background: var(--accent-soft);
+	}
+
+	.elo-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-2);
 	}
 
 	.elo {
-		align-self: center;
-		font-size: clamp(4rem, 15vw, 9rem);
-		font-weight: 500;
-		letter-spacing: -0.075em;
-		line-height: 0.72;
+		font-size: clamp(3.4rem, 8vw, 5.6rem);
+		font-weight: 600;
+		letter-spacing: -0.065em;
+		line-height: 0.85;
 		font-variant-numeric: tabular-nums;
+		color: var(--ink-1);
 	}
 
-	.facts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-3);
+	.peak-badge {
+		color: var(--ink-3);
 	}
 
 	.spark {
 		width: 100%;
-		height: 3.5rem;
+		height: 3.4rem;
 		overflow: visible;
 	}
 
 	.spark-area {
-		fill: color-mix(in srgb, var(--ink-1) 6%, transparent);
+		fill: var(--accent-soft);
 		stroke: none;
 	}
 
 	.spark-line {
 		fill: none;
-		stroke: var(--ink-1);
-		stroke-width: 1;
+		stroke: var(--accent);
+		stroke-width: 1.6;
 		vector-effect: non-scaling-stroke;
+	}
+
+	.wdl-block {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.wdl-bar {
+		display: flex;
+		height: 5px;
+		border-radius: 999px;
+		overflow: hidden;
+		background: var(--surface-3);
+		gap: 2px;
+	}
+
+	.wdl-w {
+		background: #10b981;
+	}
+
+	.wdl-d {
+		background: var(--ink-4);
+	}
+
+	.wdl-l {
+		background: #f43f5e;
+	}
+
+	.wdl-legend {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.62rem;
+	}
+
+	.w-txt {
+		color: #10b981;
+	}
+
+	.d-txt {
+		color: var(--ink-3);
+	}
+
+	.l-txt {
+		color: #f43f5e;
+	}
+
+	.facts {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-2);
+		padding-top: var(--space-2);
+		border-top: 1px solid var(--line);
+	}
+
+	.facts b {
+		color: var(--ink-1);
+		font-weight: 600;
 	}
 
 	.record,
 	.last {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-2);
 	}
 
 	.record {
-		margin-bottom: var(--space-5);
+		margin-bottom: var(--space-4);
 		padding-top: var(--space-4);
 		border-top: 1px solid var(--line);
 	}
 
-	.last a,
-	.last span:last-child {
-		font-size: 1.1rem;
+	.last-game-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		width: fit-content;
+		font-size: 1.05rem;
+		text-decoration: none;
+		color: var(--ink-1);
+		transition: color var(--motion-fast) var(--ease);
+	}
+
+	.last-game-link:hover {
+		color: var(--accent);
+	}
+
+	.result-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--ink-3);
+	}
+
+	.result-dot.win {
+		background: #10b981;
+		box-shadow: 0 0 8px #10b981;
+	}
+
+	.result-dot.draw {
+		background: #f59e0b;
+	}
+
+	.result-dot.loss {
+		background: #f43f5e;
 	}
 
 	.status {
@@ -279,14 +472,20 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		min-height: 3.5rem;
+		min-height: 3.2rem;
 		padding-top: var(--space-3);
-		border-top: 1px solid var(--ink-1);
+		border-top: 1px solid var(--line-strong);
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		text-decoration: none;
+		color: var(--ink-1);
+		transition: color var(--motion-fast) var(--ease);
+	}
+
+	.profile-link:hover {
+		color: var(--accent);
 	}
 
 	@media (min-width: 800px) {
@@ -301,29 +500,9 @@
 			padding: var(--space-5);
 		}
 
-		.body {
-			padding-top: clamp(var(--space-6), 10vh, var(--space-8));
-		}
-
-		.rating:nth-child(2) {
-			transform: translateY(var(--space-5));
-		}
-
 		.record {
-			grid-template-columns: 1.5fr 1fr;
+			grid-template-columns: 1.4fr 1fr;
 			gap: var(--space-6);
-		}
-
-		.mark-wrap {
-			top: -5%;
-			right: -8%;
-			width: min(66vw, 72rem);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce), (pointer: coarse) {
-		.mark-wrap {
-			transform: rotate(-4deg);
 		}
 	}
 </style>

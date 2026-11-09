@@ -1,18 +1,22 @@
 {
   "meta": {
-    "title": "Lorenzo Valente",
-    "description": "Software engineer. Games, XR, real-time graphics, full-stack web."
+    "title": "Lorenzo Valente — Senior Software Engineer",
+    "description": "Senior Software Engineer. Games, XR, 3D math and real-time graphics, full-stack web architecture."
   },
   "nav": {
     "index": "Index",
-    "bio": "Biography",
-    "work": "Work",
-    "projects": "Projects",
+    "bio": "Profile",
+    "arsenal": "Arsenal",
+    "work": "Career",
+    "projects": "Open Source",
+    "portal": "3D Habitat",
     "chess": "Chess",
     "contact": "Contact",
-    "enceladus": "Enceladus",
+    "enceladus": "Enceladus 3D",
     "themeLight": "Light",
     "themeDark": "Dark",
+    "accent": "Accent",
+    "cmd": "Command",
     "langEn": "EN",
     "langIt": "IT",
     "menu": "Menu",
@@ -22,41 +26,147 @@
   },
   "bio": {
     "index": "00",
-    "kicker": "Biography",
+    "kicker": "Profile & Technical Manifesto",
     "role": "Role",
-    "cv": "Download CV",
-    "born": "Date of birth",
-    "place": "Place",
-    "workplace": "Workplace"
+    "cv": "Download CV (PDF)",
+    "born": "Born",
+    "place": "Base",
+    "workplace": "Mode",
+    "localtime": "Local time",
+    "enter3d": "Explore 3D Station",
+    "metrics": {
+      "years": "Years Experience",
+      "studios": "Companies & Studios",
+      "shipped": "Shipped Products",
+      "platforms": "Target Platforms"
+    },
+    "portraitModes": {
+      "hatch": "Engraving",
+      "xray": "6-Layer X-Ray",
+      "blueprint": "Blueprint"
+    }
+  },
+  "arsenal": {
+    "index": "01",
+    "kicker": "Architecture & Engineering Arsenal",
+    "headline": "Four engineering pillars, from real-time engine silicon to next-generation interfaces.",
+    "filterHint": "Select a domain to inspect the technical stack and related work",
+    "domains": [
+      {
+        "id": "gamedev",
+        "code": "DOM-01",
+        "title": "Game Development & Real-Time Engines",
+        "metric": "PC · PS5 · Xbox · Web",
+        "summary": "Gameplay architecture, high-performance data-oriented systems (DOTS/ECS), custom UI frameworks, real-time physics, and multi-platform titles published by Xbox Game Studios and Don't Nod.",
+        "stack": [
+          "Unity",
+          "Unreal Engine",
+          "C#",
+          "C++",
+          "DOTS / ECS",
+          "UI Toolkit",
+          "Odin Inspector",
+          "WebGL",
+          "Game Architecture"
+        ]
+      },
+      {
+        "id": "xr",
+        "code": "DOM-02",
+        "title": "XR, Virtual & Augmented Reality, Spatial",
+        "metric": "VR · AR · Digital Twins",
+        "summary": "Mission-critical industrial simulators, depth-sensor body tracking, high-altitude VR training hubs, and spatial holograms delivered with Microsoft, Luxottica, ENI, Terna, MSC, and Trenitalia.",
+        "stack": [
+          "OpenVR",
+          "Meta Quest / Rift",
+          "HTC Vive Pro",
+          "HoloLens AR",
+          "Kinect Tracking",
+          "OpenSceneGraph",
+          "UWP",
+          "Spatial UI",
+          "HSE Simulation"
+        ]
+      },
+      {
+        "id": "graphics",
+        "code": "DOM-03",
+        "title": "3D Math, Shaders & Computational Physics",
+        "metric": "GLSL · SDF · 60 FPS",
+        "summary": "Signed Distance Field (SDF) raymarching, HDR post-processing pipelines (ACES, Bloom), fluid dynamics simulation, and high-impact scientific visualization.",
+        "stack": [
+          "GLSL ES 3.0",
+          "WebGL2",
+          "SDF Raymarching",
+          "3D Linear Algebra",
+          "Real-Time Physics",
+          "Fluid Dynamics",
+          "PBR & ACES",
+          "Procedural Art"
+        ]
+      },
+      {
+        "id": "fullstack",
+        "code": "DOM-04",
+        "title": "Full-Stack Web, Networking & AI Systems",
+        "metric": "Web · AI · Network",
+        "summary": "Next-generation reactive web applications, national citizen-science geospatial platforms, network coding, neural networks, and evolutionary algorithms design.",
+        "stack": [
+          "TypeScript",
+          "Svelte 5",
+          "HTML5 Canvas",
+          "Network Coding",
+          "Neural Networks",
+          "Evolutionary Algorithms",
+          "Java / JSP",
+          "Google Maps API"
+        ]
+      }
+    ]
   },
   "work": {
-    "index": "01",
-    "kicker": "Work",
+    "index": "02",
+    "kicker": "Career & Companies",
     "role": "Role",
     "period": "Period",
     "duration": "Duration",
     "year": "year",
     "years": "years",
-    "projects": "Selected work",
-    "chronology": "Career"
+    "projects": "Selected commercial works",
+    "chronology": "Timeline",
+    "viewDetailed": "Showcase View",
+    "viewCompact": "Compact CV Table",
+    "allCompanies": "All Companies",
+    "openCase": "Explore project"
   },
   "projects": {
-    "index": "02",
-    "kicker": "Projects",
+    "index": "03",
+    "kicker": "Open Source & GitHub Research",
     "stars": "Stars",
     "language": "Language",
     "followers": "Followers",
-    "joined": "Joined",
+    "joined": "Active since",
     "repos": "Repositories",
     "empty": "No public repositories yet.",
     "error": "GitHub is temporarily unavailable.",
-    "noDescription": "No description provided.",
-    "sequence": "Selected repositories",
-    "open": "Open repository"
+    "noDescription": "Research and development repository.",
+    "sequence": "Selected code repositories",
+    "open": "Open repository",
+    "allLangs": "All"
+  },
+  "portal": {
+    "index": "04",
+    "kicker": "Real-Time 3D Experience",
+    "badge": "WEBGL2 · SDF RAYMARCHING · 60 FPS",
+    "title": "ENCELADUS PRIME // 2308",
+    "subtitle": "Experience this portfolio as an interactive orbital station",
+    "description": "An entire 3D habitat mathematically sculpted in a single GLSL ES 3.00 fragment shader with zero external 3D meshes: Saturn volumetric lighting, PBR reflections, HDR bloom, ACES tonemapping, and interactive props.",
+    "cta": "Enter 3D Station (/enceladus/)",
+    "hint": "Move your cursor or touch the viewport to orbit the real-time shader preview"
   },
   "chess": {
-    "index": "03",
-    "kicker": "Chess.com",
+    "index": "05",
+    "kicker": "Chess Telemetry · Chess.com",
     "rapid": "Rapid",
     "blitz": "Blitz",
     "bullet": "Bullet",
@@ -74,14 +184,16 @@
     "win": "Win",
     "loss": "Loss",
     "draw": "Draw",
-    "profile": "Open Chess.com profile",
-    "poster": "Live ratings"
+    "profile": "Open official Chess.com profile",
+    "poster": "Live ELO ratings"
   },
   "contact": {
-    "index": "04",
-    "kicker": "Contact",
+    "index": "06",
+    "kicker": "Contact & Channels",
     "mail": "Email",
-    "prompt": "Contact",
+    "copyEmail": "Copy email address",
+    "copied": "Email copied to clipboard!",
+    "sendMail": "Send an email",
     "facebook": "Facebook",
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
@@ -89,8 +201,20 @@
     "discord": "Discord",
     "youtube": "YouTube"
   },
+  "cmd": {
+    "title": "Command Palette & Quick Jump",
+    "placeholder": "Search chapters, actions, themes, or commands...",
+    "navGroup": "Chapter Navigation",
+    "actGroup": "Quick Actions & Theme",
+    "downloadCv": "Download Curriculum Vitae (PDF)",
+    "launch3d": "Launch 3D Experience (/enceladus/)",
+    "copyEmail": "Copy Email (lorenzo@valente.my)",
+    "toggleTheme": "Toggle Light / Dark Theme",
+    "switchLang": "Switch to Italian (IT)",
+    "escHint": "ESC to close · ↑↓ to navigate · ENTER to execute"
+  },
   "footer": {
-    "rights": "All rights reserved.",
+    "rights": "All rights reserved. Designed and engineered by Lorenzo Valente.",
     "back": "Back to top"
   }
 }

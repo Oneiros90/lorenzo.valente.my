@@ -1,18 +1,22 @@
 {
   "meta": {
-    "title": "Lorenzo Valente",
-    "description": "Ingegnere del software. Videogiochi, XR, grafica in tempo reale, web full-stack."
+    "title": "Lorenzo Valente — Senior Software Engineer",
+    "description": "Ingegnere del software senior. Videogiochi, XR, matematica 3D e grafica in tempo reale, architettura web full-stack."
   },
   "nav": {
     "index": "Indice",
-    "bio": "Biografia",
-    "work": "Lavoro",
-    "projects": "Progetti",
+    "bio": "Profilo",
+    "arsenal": "Competenze",
+    "work": "Carriera",
+    "projects": "Open Source",
+    "portal": "3D Habitat",
     "chess": "Scacchi",
     "contact": "Contatti",
-    "enceladus": "Enceladus",
+    "enceladus": "Enceladus 3D",
     "themeLight": "Chiaro",
     "themeDark": "Scuro",
+    "accent": "Accento",
+    "cmd": "Comandi",
     "langEn": "EN",
     "langIt": "IT",
     "menu": "Menu",
@@ -22,41 +26,147 @@
   },
   "bio": {
     "index": "00",
-    "kicker": "Biografia",
+    "kicker": "Profilo & Manifesto Tecnico",
     "role": "Ruolo",
-    "cv": "Scarica CV",
-    "born": "Data di nascita",
-    "place": "Luogo",
-    "workplace": "Sede di lavoro"
+    "cv": "Scarica CV (PDF)",
+    "born": "Classe",
+    "place": "Base",
+    "workplace": "Modalità",
+    "localtime": "Ora locale",
+    "enter3d": "Esplora Stazione 3D",
+    "metrics": {
+      "years": "Anni di esperienza",
+      "studios": "Aziende & Studi",
+      "shipped": "Prodotti rilasciati",
+      "platforms": "Piattaforme target"
+    },
+    "portraitModes": {
+      "hatch": "Incisione",
+      "xray": "Raggi-X 6 Livelli",
+      "blueprint": "Blueprint"
+    }
+  },
+  "arsenal": {
+    "index": "01",
+    "kicker": "Architettura & Competenze",
+    "headline": "Quattro pilastri ingegneristici, dal silicio dei motori real-time alle interfacce del futuro.",
+    "filterHint": "Seleziona un dominio per esplorare lo stack tecnologico e i progetti correlati",
+    "domains": [
+      {
+        "id": "gamedev",
+        "code": "DOM-01",
+        "title": "Game Development & Motori Real-Time",
+        "metric": "PC · PS5 · Xbox · Web",
+        "summary": "Architettura gameplay, sistemi ad alte prestazioni basati su dati (DOTS/ECS), UI custom, fisica real-time e pipeline multi-piattaforma pubblicate da Xbox Game Studios e Don't Nod.",
+        "stack": [
+          "Unity",
+          "Unreal Engine",
+          "C#",
+          "C++",
+          "DOTS / ECS",
+          "UI Toolkit",
+          "Odin Inspector",
+          "WebGL",
+          "Game Architecture"
+        ]
+      },
+      {
+        "id": "xr",
+        "code": "DOM-02",
+        "title": "XR, Realtà Virtuale, Aumentata & Spatial",
+        "metric": "VR · AR · Digital Twins",
+        "summary": "Simulatori industriali critici, body-tracking con sensori di profondità, training immersivo in quota e ologrammi spaziali sviluppati per Microsoft, Luxottica, ENI, Terna, MSC e Trenitalia.",
+        "stack": [
+          "OpenVR",
+          "Meta Quest / Rift",
+          "HTC Vive Pro",
+          "HoloLens AR",
+          "Kinect Tracking",
+          "OpenSceneGraph",
+          "UWP",
+          "Spatial UI",
+          "HSE Simulation"
+        ]
+      },
+      {
+        "id": "graphics",
+        "code": "DOM-03",
+        "title": "Matematica 3D, Shader & Fisica Computazionale",
+        "metric": "GLSL · SDF · 60 FPS",
+        "summary": "Raymarching di campi di distanza segnati (SDF), pipeline post-processing HDR (ACES, Bloom), simulazione fluidodinamica e visualizzazione scientifica ad alto impatto visivo.",
+        "stack": [
+          "GLSL ES 3.0",
+          "WebGL2",
+          "SDF Raymarching",
+          "3D Linear Algebra",
+          "Real-Time Physics",
+          "Fluid Dynamics",
+          "PBR & ACES",
+          "Procedural Art"
+        ]
+      },
+      {
+        "id": "fullstack",
+        "code": "DOM-04",
+        "title": "Full-Stack Web, Reti & Intelligenza Artificiale",
+        "metric": "Web · AI · Network",
+        "summary": "Applicazioni web reattive di nuova generazione, piattaforme geospaziali di citizen-science, programmazione di rete, reti neurali e progettazione di algoritmi evolutivi.",
+        "stack": [
+          "TypeScript",
+          "Svelte 5",
+          "HTML5 Canvas",
+          "Network Coding",
+          "Neural Networks",
+          "Evolutionary Algorithms",
+          "Java / JSP",
+          "Google Maps API"
+        ]
+      }
+    ]
   },
   "work": {
-    "index": "01",
-    "kicker": "Lavoro",
+    "index": "02",
+    "kicker": "Carriera & Aziende",
     "role": "Ruolo",
     "period": "Periodo",
     "duration": "Durata",
     "year": "anno",
     "years": "anni",
-    "projects": "Lavori selezionati",
-    "chronology": "Percorso"
+    "projects": "Progetti commerciali selezionati",
+    "chronology": "Percorso",
+    "viewDetailed": "Vista Portfolio",
+    "viewCompact": "Tabella CV Rapida",
+    "allCompanies": "Tutte le aziende",
+    "openCase": "Esplora progetto"
   },
   "projects": {
-    "index": "02",
-    "kicker": "Progetti",
+    "index": "03",
+    "kicker": "Open Source & Ricerca GitHub",
     "stars": "Stelle",
     "language": "Linguaggio",
     "followers": "Follower",
-    "joined": "Iscritto",
+    "joined": "Attivo dal",
     "repos": "Repository",
-    "empty": "Nessun repository pubblico.",
-    "error": "GitHub non è al momento disponibile.",
-    "noDescription": "Nessuna descrizione disponibile.",
-    "sequence": "Repository selezionati",
-    "open": "Apri repository"
+    "empty": "Nessun repository pubblico trovato.",
+    "error": "GitHub non è al momento raggiungibile.",
+    "noDescription": "Repository di ricerca e sviluppo.",
+    "sequence": "Archivio codice selezionato",
+    "open": "Apri repository",
+    "allLangs": "Tutti"
+  },
+  "portal": {
+    "index": "04",
+    "kicker": "Esperienza 3D Real-Time",
+    "badge": "WEBGL2 · SDF RAYMARCHING · 60 FPS",
+    "title": "ENCELADUS PRIME // 2308",
+    "subtitle": "Esplora questo portfolio come una stazione orbitale interattiva",
+    "description": "Un intero ambiente 3D scolpito matematicamente in un singolo fragment shader GLSL ES 3.00 senza modelli 3D esterni: illuminazione volumetrica di Saturno, riflessi PBR, bloom HDR, tonemapping ACES e oggetti interattivi.",
+    "cta": "Entra nella Stazione 3D (/enceladus/)",
+    "hint": "Muovi il cursore o tocca l'oblò per ruotare la camera orbitale in tempo reale"
   },
   "chess": {
-    "index": "03",
-    "kicker": "Chess.com",
+    "index": "05",
+    "kicker": "Telemetria Scacchistica · Chess.com",
     "rapid": "Rapid",
     "blitz": "Blitz",
     "bullet": "Bullet",
@@ -74,14 +184,16 @@
     "win": "Vittoria",
     "loss": "Sconfitta",
     "draw": "Patta",
-    "profile": "Apri il profilo Chess.com",
-    "poster": "Punteggi dal vivo"
+    "profile": "Apri profilo ufficiale Chess.com",
+    "poster": "Punteggi ELO in tempo reale"
   },
   "contact": {
-    "index": "04",
-    "kicker": "Contatti",
+    "index": "06",
+    "kicker": "Contatti & Recapiti",
     "mail": "Email",
-    "prompt": "Contatti",
+    "copyEmail": "Copia indirizzo email",
+    "copied": "Indirizzo copiato negli appunti!",
+    "sendMail": "Scrivi un'email",
     "facebook": "Facebook",
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
@@ -89,8 +201,20 @@
     "discord": "Discord",
     "youtube": "YouTube"
   },
+  "cmd": {
+    "title": "Palette Comandi & Navigazione Rapida",
+    "placeholder": "Cerca sezione, azione, tema o comando...",
+    "navGroup": "Navigazione Capitoli",
+    "actGroup": "Azioni Rapide & Tema",
+    "downloadCv": "Scarica Curriculum Vitae (PDF)",
+    "launch3d": "Avvia Esperienza 3D (/enceladus/)",
+    "copyEmail": "Copia Email (lorenzo@valente.my)",
+    "toggleTheme": "Cambia Tema Chiaro / Scuro",
+    "switchLang": "Passa a Inglese (EN)",
+    "escHint": "ESC per chiudere · ↑↓ per navigare · INVIO per eseguire"
+  },
   "footer": {
-    "rights": "Tutti i diritti riservati.",
-    "back": "Torna all'inizio"
+    "rights": "Tutti i diritti riservati. Progettato e ingegnerizzato da Lorenzo Valente.",
+    "back": "Torna in cima"
   }
 }

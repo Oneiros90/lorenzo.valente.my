@@ -2,32 +2,53 @@
 	import type { Attachment } from 'svelte/attachments';
 	import type { Locale, SiteLocaleData } from '$lib/i18n';
 	import { navigationProgress } from '../lib/scroll';
-	import type { Theme } from '../lib/theme';
+	import { ACCENT_PRESETS, type Accent, type Theme } from '../lib/theme';
 
 	interface Props {
 		strings: SiteLocaleData;
 		locale: Locale;
 		theme: Theme;
+		accent: Accent;
 		name: string;
 		onlocale: (locale: Locale) => void;
 		ontheme: (theme: Theme) => void;
+		onaccent: (accent: Accent) => void;
+		oncmd: () => void;
 	}
 
-	let { strings, locale, theme, name, onlocale, ontheme }: Props = $props();
+	let {
+		strings,
+		locale,
+		theme,
+		accent,
+		name,
+		onlocale,
+		ontheme,
+		onaccent,
+		oncmd
+	}: Props = $props();
 
 	let open = $state(false);
 	let active = $state('bio');
-	const chapterIds = ['bio', 'work', 'projects', 'chess', 'contact'];
+	const chapterIds = ['bio', 'arsenal', 'work', 'projects', 'portal', 'chess', 'contact'];
 
 	const links = $derived([
-		{ href: '#bio', label: strings.nav.bio },
-		{ href: '#work', label: strings.nav.work },
-		{ href: '#projects', label: strings.nav.projects },
-		{ href: '#chess', label: strings.nav.chess },
-		{ href: '#contact', label: strings.nav.contact }
+		{ id: 'bio', index: '00', href: '#bio', label: strings.nav.bio },
+		{ id: 'arsenal', index: '01', href: '#arsenal', label: strings.nav.arsenal },
+		{ id: 'work', index: '02', href: '#work', label: strings.nav.work },
+		{ id: 'projects', index: '03', href: '#projects', label: strings.nav.projects },
+		{ id: 'portal', index: '04', href: '#portal', label: '3D' },
+		{ id: 'chess', index: '05', href: '#chess', label: strings.nav.chess },
+		{ id: 'contact', index: '06', href: '#contact', label: strings.nav.contact }
 	]);
 
 	const themeLabel = $derived(theme === 'dark' ? strings.nav.themeLight : strings.nav.themeDark);
+
+	function cycleAccent() {
+		const idx = ACCENT_PRESETS.findIndex((p) => p.id === accent);
+		const next = ACCENT_PRESETS[(idx + 1) % ACCENT_PRESETS.length];
+		if (next) onaccent(next.id);
+	}
 
 	function close(restoreFocus = false) {
 		open = false;
@@ -94,38 +115,81 @@
 	{@attach navigationProgress(chapterIds, setActive)}
 >
 	<div class="reading-progress" aria-hidden="true"><span></span></div>
-	<a class="brand" href="#bio">{name}</a>
+
+	<a class="brand" href="#bio">
+		<span class="brand-dot" aria-hidden="true"></span>
+		<span>{name}</span>
+	</a>
 
 	<div class="links">
 		{#each links as link (link.href)}
-			<a href={link.href} aria-current={active === link.href.slice(1) ? 'location' : undefined}>
-				{link.label}
+			<a href={link.href} aria-current={active === link.id ? 'location' : undefined}>
+				<span class="link-idx">{link.index}</span>
+				<span>{link.label}</span>
 			</a>
 		{/each}
 	</div>
 
 	<div class="tools">
-		<div class="langs" role="group" aria-label={strings.nav.langIt + ' / ' + strings.nav.langEn}>
-			<button
-				type="button"
-				class={['lang', { on: locale === 'it' }]}
-				aria-pressed={locale === 'it'}
-				onclick={() => onlocale('it')}
-			>
-				{strings.nav.langIt}
-			</button>
-			<button
-				type="button"
-				class={['lang', { on: locale === 'en' }]}
-				aria-pressed={locale === 'en'}
-				onclick={() => onlocale('en')}
-			>
-				{strings.nav.langEn}
-			</button>
-		</div>
-		<button class="tool" type="button" onclick={() => ontheme(theme === 'dark' ? 'light' : 'dark')}>
-			{themeLabel}
+		<button
+			type="button"
+			class="cmd-btn"
+			onclick={oncmd}
+			title="Command Palette (⌘K / Ctrl+K)"
+		>
+			<span>{strings.nav.cmd}</span>
 		</button>
+
+		<div class="accent-dots" role="group" aria-label={strings.nav.accent}>
+			{#each ACCENT_PRESETS as preset (preset.id)}
+				<button
+					type="button"
+					class={['accent-dot', { active: accent === preset.id }]}
+					style:--dot-color={preset.hex}
+					aria-label={preset.label}
+					aria-pressed={accent === preset.id}
+					title={preset.label}
+					onclick={() => onaccent(preset.id)}
+				></button>
+			{/each}
+		</div>
+
+		<button
+			type="button"
+			class="accent-cycle-mobile"
+			onclick={cycleAccent}
+			aria-label={strings.nav.accent}
+			title={strings.nav.accent}
+		>
+			<span class="active-accent-dot"></span>
+		</button>
+
+		<button
+			type="button"
+			class="lang-btn"
+			onclick={() => onlocale(locale === 'it' ? 'en' : 'it')}
+			aria-label={locale === 'it' ? 'Passa all’inglese' : 'Switch to Italian'}
+			title={locale === 'it' ? 'Switch to English' : 'Passa all’italiano'}
+		>
+			<span>{locale.toUpperCase()}</span>
+		</button>
+
+		<button
+			class="theme-btn"
+			type="button"
+			onclick={() => ontheme(theme === 'dark' ? 'light' : 'dark')}
+			aria-label={themeLabel}
+			title={themeLabel}
+		>
+			<span class="theme-icon" aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+			<span>{themeLabel}</span>
+		</button>
+
+		<a class="enceladus-pill" href="/enceladus/">
+			<span>3D</span>
+			<span aria-hidden="true">↗</span>
+		</a>
+
 		<button
 			class="burger"
 			type="button"
@@ -139,6 +203,7 @@
 	</div>
 </nav>
 
+<!-- Fullscreen Mobile Menu Drawer -->
 <div
 	id="nav-panel"
 	class="panel"
@@ -148,12 +213,59 @@
 	hidden={!open}
 	{@attach mobileMenu(open)}
 >
-	{#each links as link (link.href)}
-		<a href={link.href} aria-current={active === link.href.slice(1) ? 'location' : undefined} onclick={() => close()}>
-			<span>{link.label}</span>
-			<small>{link.href.slice(1).padStart(2, '0')}</small>
+	<div class="panel-links">
+		{#each links as link (link.href)}
+			<a
+				href={link.href}
+				aria-current={active === link.id ? 'location' : undefined}
+				onclick={() => close()}
+			>
+				<span>{link.label}</span>
+				<small>{link.index}</small>
+			</a>
+		{/each}
+	</div>
+
+	<div class="panel-footer">
+		<div class="panel-accents">
+			<span class="meta">{strings.nav.accent}</span>
+			<div class="panel-accent-row">
+				{#each ACCENT_PRESETS as preset (preset.id)}
+					<button
+						type="button"
+						class={['panel-accent-btn', { active: accent === preset.id }]}
+						style:--dot-color={preset.hex}
+						onclick={() => onaccent(preset.id)}
+					>
+						<span class="dot"></span>
+						<span>{preset.id}</span>
+					</button>
+				{/each}
+			</div>
+		</div>
+
+		<a class="panel-3d-cta" href="/enceladus/" onclick={() => close()}>
+			<span>{strings.nav.enceladus}</span>
+			<span aria-hidden="true">↗</span>
+		</a>
+	</div>
+</div>
+
+<!-- Ergonomic One-Handed Mobile Floating Dock -->
+<div class="mobile-dock" aria-label="Quick chapter dock">
+	{#each links.slice(0, 5) as link (link.href)}
+		<a
+			class={['dock-item', { current: active === link.id }]}
+			href={link.href}
+		>
+			<span class="dock-idx">{link.index}</span>
+			<span class="dock-lbl">{link.label}</span>
 		</a>
 	{/each}
+	<button type="button" class="dock-item dock-cmd" onclick={oncmd} aria-label="Command Palette">
+		<span class="dock-idx">SYS</span>
+		<span class="dock-lbl">⌘K</span>
+	</button>
 </div>
 
 <style>
@@ -169,8 +281,8 @@
 		height: var(--nav-h);
 		padding: 0 var(--gutter);
 		border-bottom: 1px solid var(--line);
-		background: var(--paper);
-		backdrop-filter: none;
+		background: color-mix(in srgb, var(--paper) 88%, transparent);
+		backdrop-filter: blur(14px);
 		--page-progress: 0;
 	}
 
@@ -187,35 +299,56 @@
 		display: block;
 		width: 100%;
 		height: 100%;
-		background: var(--ink-1);
+		background: linear-gradient(90deg, var(--accent), var(--accent-2));
 		transform: scaleX(var(--page-progress));
 		transform-origin: left;
 		will-change: transform;
 	}
 
 	.brand {
-		font-weight: 500;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 600;
+		font-size: 0.92rem;
 		letter-spacing: -0.02em;
 		text-decoration: none;
 		white-space: nowrap;
+		color: var(--ink-1);
+	}
+
+	.brand-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--accent);
+		box-shadow: 0 0 10px var(--accent);
 	}
 
 	.links {
 		display: none;
 		justify-content: center;
-		gap: var(--space-4);
+		gap: var(--space-3);
 		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.12em;
+		font-size: 0.68rem;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 	}
 
 	.links a {
-		text-decoration: none;
-		color: var(--ink-2);
-		min-height: 44px;
 		display: inline-flex;
 		align-items: center;
+		gap: 0.3rem;
+		min-height: 40px;
+		padding: 0 0.35rem;
+		text-decoration: none;
+		color: var(--ink-3);
+		transition: color var(--motion-fast) var(--ease);
+	}
+
+	.link-idx {
+		font-size: 0.58rem;
+		color: var(--ink-4);
 	}
 
 	.links a:hover {
@@ -226,42 +359,148 @@
 		color: var(--ink-1);
 	}
 
-	.links a[aria-current='location']::before {
-		content: '•';
-		margin-right: var(--space-1);
+	.links a[aria-current='location'] .link-idx {
+		color: var(--accent);
 	}
 
 	.tools {
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;
-		gap: var(--space-1);
+		gap: 0.35rem;
 	}
 
-	.langs {
-		display: flex;
+	.cmd-btn,
+	.lang-btn,
+	.theme-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.32rem;
+		height: 1.9rem;
+		padding: 0 0.55rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--surface-1);
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-2);
+		text-decoration: none;
+		cursor: pointer;
+		white-space: nowrap;
+		transition:
+			border-color var(--motion-fast) var(--ease),
+			color var(--motion-fast) var(--ease),
+			background var(--motion-fast) var(--ease);
 	}
 
-	.lang,
-	.tool,
+	.lang-btn {
+		min-width: 2.1rem;
+		font-weight: 600;
+	}
+
+	.theme-btn {
+		min-width: 4.6rem;
+	}
+
+	.theme-icon {
+		font-size: 0.75rem;
+		line-height: 1;
+		color: var(--accent);
+	}
+
+	.cmd-btn:hover,
+	.lang-btn:hover,
+	.theme-btn:hover {
+		border-color: var(--accent);
+		color: var(--ink-1);
+		background: var(--surface-2);
+	}
+
+	.accent-dots {
+		display: none;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0 0.45rem;
+		height: 1.9rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface-1);
+	}
+
+	.accent-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--dot-color);
+		opacity: 0.45;
+		transition:
+			opacity var(--motion-fast) var(--ease),
+			transform var(--motion-fast) var(--ease);
+	}
+
+	.accent-dot:hover,
+	.accent-dot.active {
+		opacity: 1;
+		transform: scale(1.22);
+	}
+
+	.accent-cycle-mobile {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface-1);
+	}
+
+	.active-accent-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--accent);
+		box-shadow: 0 0 8px var(--accent);
+	}
+
 	.burger {
-		min-width: 44px;
-		min-height: 44px;
+		min-width: 36px;
+		min-height: 36px;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		letter-spacing: 0.12em;
+		font-size: 0.65rem;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--ink-3);
 		text-decoration: none;
+		cursor: pointer;
 	}
 
-	.lang.on,
-	.tool:hover,
-	.lang:hover {
+	.burger:hover {
 		color: var(--ink-1);
+	}
+
+	.enceladus-pill {
+		display: none;
+		align-items: center;
+		gap: 0.25rem;
+		height: 1.9rem;
+		padding: 0 0.6rem;
+		border: 1px solid var(--accent-line);
+		border-radius: var(--radius);
+		background: var(--accent-soft);
+		color: var(--accent);
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-decoration: none;
 	}
 
 	.burger {
@@ -314,44 +553,177 @@
 		z-index: 39;
 		display: flex;
 		flex-direction: column;
-		padding: var(--space-5) var(--gutter);
+		justify-content: space-between;
+		padding: var(--space-4) var(--gutter) 5.5rem;
 		background: var(--paper);
 		border-top: 1px solid var(--line);
+		overflow-y: auto;
 	}
 
 	.panel[hidden] {
 		display: none;
 	}
 
-	.panel a {
+	.panel-links a {
 		display: flex;
 		align-items: center;
-		min-height: 44px;
-		font-family: var(--font-mono);
-		font-size: 0.82rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		text-decoration: none;
+		justify-content: space-between;
+		min-height: 3.2rem;
 		border-bottom: 1px solid var(--line);
 		color: var(--ink-1);
-		justify-content: space-between;
-		font-size: clamp(1.35rem, 7vw, 2.5rem);
+		text-decoration: none;
+		font-size: clamp(1.25rem, 6vw, 2rem);
+		font-weight: 500;
 		letter-spacing: -0.02em;
 	}
 
-	.panel a small {
-		font-size: 0.62rem;
+	.panel-links a small {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
 		letter-spacing: 0.12em;
+		color: var(--accent);
+	}
+
+	.panel-footer {
+		display: grid;
+		gap: var(--space-3);
+		padding-top: var(--space-4);
+	}
+
+	.panel-accents {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.panel-accent-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.panel-accent-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.35rem 0.65rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface-1);
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		text-transform: uppercase;
+		color: var(--ink-2);
+	}
+
+	.panel-accent-btn.active {
+		border-color: var(--accent);
+		color: var(--ink-1);
+	}
+
+	.panel-accent-btn .dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--dot-color);
+	}
+
+	.panel-3d-cta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.85rem var(--space-4);
+		border: 1px solid var(--accent);
+		border-radius: var(--radius);
+		background: var(--accent-soft);
+		color: var(--accent);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		text-decoration: none;
+	}
+
+	.mobile-dock {
+		position: fixed;
+		bottom: 0.75rem;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 38;
+		display: flex;
+		align-items: center;
+		gap: 0.2rem;
+		padding: 0.3rem 0.4rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--paper) 88%, transparent);
+		backdrop-filter: blur(16px);
+		box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65);
+		max-width: calc(100vw - 1.5rem);
+	}
+
+	.dock-item {
+		display: grid;
+		justify-items: center;
+		gap: 0.05rem;
+		padding: 0.32rem 0.58rem;
+		border-radius: 999px;
+		text-decoration: none;
+		color: var(--ink-3);
+		font-family: var(--font-mono);
+		transition:
+			background var(--motion-fast) var(--ease),
+			color var(--motion-fast) var(--ease);
+	}
+
+	.dock-idx {
+		font-size: 0.5rem;
+		letter-spacing: 0.08em;
 		color: var(--ink-4);
 	}
 
-	@media (min-width: 1100px) {
+	.dock-lbl {
+		font-size: 0.6rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.dock-item.current {
+		background: var(--accent-soft);
+		color: var(--ink-1);
+	}
+
+	.dock-item.current .dock-idx {
+		color: var(--accent);
+	}
+
+	.dock-cmd {
+		border-left: 1px solid var(--line);
+		color: var(--accent);
+	}
+
+	@media (min-width: 720px) {
+		.accent-dots {
+			display: inline-flex;
+		}
+
+		.accent-cycle-mobile {
+			display: none;
+		}
+
+		.enceladus-pill {
+			display: inline-flex;
+		}
+	}
+
+	@media (min-width: 1120px) {
 		.links {
 			display: flex;
 		}
 
 		.burger,
-		.panel {
+		.panel,
+		.mobile-dock {
 			display: none;
 		}
 	}

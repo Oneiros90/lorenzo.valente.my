@@ -54,16 +54,29 @@
       },
       "projects": [
         {
-          "id": "microsoft-solitaire-collection",
+          "id": "microsoft-solitaire-sudoku",
           "name": {
-            "en": "Microsoft Solitaire Collection",
-            "it": "Microsoft Solitaire Collection"
+            "en": "Sudoku — Microsoft Solitaire Collection",
+            "it": "Sudoku — Microsoft Solitaire Collection"
           },
           "url": "https://apps.microsoft.com/detail/9wzdncrfhwd2?hl=it-IT&gl=IT",
           "imageUrl": "https://store-images.s-microsoft.com/image/apps.28398.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.c9e48a38-2b9f-4a26-9e8a-860467751481",
           "description": {
-            "en": "The most played Solitaire suite in history: Klondike, Spider, FreeCell, TriPeaks and Pyramid, plus daily challenges, events and extra casual games, published by Xbox Game Studios.",
-            "it": "La suite di Solitario più giocata al mondo: Klondike, Spider, FreeCell, TriPeaks e Pyramid, con sfide quotidiane, eventi e altri casual game, pubblicata da Xbox Game Studios."
+            "en": "Development of the Sudoku puzzle game inside Microsoft Solitaire Collection, published by Xbox Game Studios: logic grid mechanics, difficulty levels, note-taking tools, and daily challenges.",
+            "it": "Sviluppo del gioco Sudoku integrato in Microsoft Solitaire Collection, pubblicata da Xbox Game Studios: meccaniche di griglia logica, livelli di difficoltà, sistema di note e sfide quotidiane."
+          }
+        },
+        {
+          "id": "microsoft-solitaire-jigsaw",
+          "name": {
+            "en": "Jigsaw — Microsoft Solitaire Collection",
+            "it": "Jigsaw — Microsoft Solitaire Collection"
+          },
+          "url": "https://apps.microsoft.com/detail/9wzdncrfhwd2?hl=it-IT&gl=IT",
+          "imageUrl": "https://store-images.s-microsoft.com/image/apps.28398.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.c9e48a38-2b9f-4a26-9e8a-860467751481",
+          "description": {
+            "en": "Development of the Jigsaw puzzle game inside Microsoft Solitaire Collection, published by Xbox Game Studios: interactive piece snapping, sorting trays, custom cut geometries, and themed packs.",
+            "it": "Sviluppo del gioco Jigsaw integrato in Microsoft Solitaire Collection, pubblicata da Xbox Game Studios: incastro interattivo dei tasselli, vassoi di ordinamento, geometrie di taglio e pacchetti tematici."
           }
         }
       ]

@@ -5,34 +5,24 @@ description: Brand system and implementation rules for lorenzo.valente.my. Use w
 
 # Valente site
 
-Two surfaces, one content source.
+Two surfaces, one content source:
 
-- `/` is a 2D editorial homepage. Premium, factual, technological. No sci-fi, no atmosphere, no habitat, no O2.
-- `/enceladus/` is the WebGL experience. Keep its sci-fi HUD copy.
+- `/` is a high-impact interactive engineering portfolio & CV inspired by Ryoku workstation aesthetics (precision typography, dynamic accent theming, real-time interactive canvas graphics, command palette, and scannable CV ergonomics).
+- `/enceladus/` is the full-screen WebGL2 SDF raymarched 3D experience, linked prominently from the nav and via an interactive portal section on `/`.
 - Shared facts live in `src/lib/config/` and the chess/github fetchers. Never duplicate bio, companies, projects, or socials.
 
-## Tokens
+## Tokens & Dynamic Accents
 
-Use CSS variables from `src/site/styles/tokens.css` only. Never raw hex in components.
+Use CSS variables from `src/site/styles/tokens.css`.
+Supports Dark (Obsidian `#050506` paper, warm bone `#e2dad0` ink) and Light (`#e6dfd6` bone paper, `#0a0908` ink), plus dynamic accent presets (`amber`, `crimson`, `violet`, `cyan`, `emerald`).
+Fonts: Space Grotesk Variable (display), Fraunces (editorial serif), IBM Plex Mono (telemetry & meta).
 
-Dark (default): paper `#000000`, ink ramp `#cdc4ba` → dimmer tiers still ≥ 4.6:1.
-Light: paper bone `#e4ddd4`, ink `#0a0908`.
-Grain 5.5%. Radius 2px. No box-shadow. No Inter. No neon, no gradient text.
+## Homepage chapters
 
-Fonts: Space Grotesk (display), Fraunces (pull quotes), IBM Plex Mono (meta).
-
-## Homepage sections
-
-`00 //` numbered chapters: bio, work, projects, chess, contact. Biography is one section (name, portrait, role, status, clocks, lede, CV). One visible Enceladus link, in nav.
-
-## Pretext
-
-All homepage copy goes through `PretextField`. Semantic HTML first paint, hydrate after paint. Orbs punch gaps in a line; words flow on both sides via `layoutNextLineRange`. Canvas is `aria-hidden`. Skip orbs on reduced motion, coarse pointer, Save-Data.
-
-## Canvas UI
-
-Decrypt Reveal on the hero name, Particle Scroll on work, Displacement as cursor grain. Lazy-import. Skip on mobile / reduced motion. Detect html-in-canvas; fall back to HTML.
-
-## Performance
-
-Homepage must paint immediately. Never gate on images, chess, or GitHub. Skeletons for live data. `loading="lazy"` on images.
+- `00 //` Bio & Executive Manifesto (interactive cipher hero, 3D multi-layer engraving portrait with X-Ray/Hatch modes, live Pretext 3D draggable orb text reflow, key career metrics, CV download)
+- `01 //` Engineering Arsenal (4-domain interactive technical matrix & skill radar derived from profile data)
+- `02 //` Career & Selected Work (interactive timeline, company accent theming, Detailed Showcase vs Compact CV Table toggle)
+- `03 //` Open Source & GitHub (filterable bento grid with procedural blueprint schematics and live GitHub telemetry)
+- `04 //` Enceladus 3D Portal (interactive live canvas preview & launchpad for `/enceladus/`)
+- `05 //` Chess.com Live Telemetry (Rapid/Blitz/Bullet ELO cards, sparklines, W/D/L bars)
+- `06 //` Contact & Command Footer (one-click email copy, brand-tinted social matrix, `⌘K` Command Palette)

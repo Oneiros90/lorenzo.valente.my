@@ -6,9 +6,19 @@
 	import { EMPTY_GITHUB_PROFILE, fetchGithubProjects } from '$lib/github';
 	import { getDefaultLocale, getSiteStrings, loc, type Locale } from '$lib/i18n';
 	import type { ChessConfig, GithubProfile, ProjectConfig } from '$lib/webgl/types';
-	import { applyTheme, getInitialTheme, type Theme } from './lib/theme';
+	import {
+		applyAccent,
+		applyTheme,
+		getInitialAccent,
+		getInitialTheme,
+		type Accent,
+		type Theme
+	} from './lib/theme';
+	import Arsenal from './components/Arsenal.svelte';
 	import Chess from './components/Chess.svelte';
+	import CommandPalette from './components/CommandPalette.svelte';
 	import Contact from './components/Contact.svelte';
+	import EnceladusPortal from './components/EnceladusPortal.svelte';
 	import Footer from './components/Footer.svelte';
 	import Hero from './components/Hero.svelte';
 	import Nav from './components/Nav.svelte';
@@ -17,6 +27,9 @@
 
 	let locale = $state<Locale>(getDefaultLocale());
 	let theme = $state<Theme>(getInitialTheme());
+	let accent = $state<Accent>(getInitialAccent());
+	let cmdOpen = $state(false);
+
 	const strings = $derived(getSiteStrings(locale));
 	const year = new Date().getFullYear();
 
@@ -26,9 +39,15 @@
 	let chess = $state.raw<ChessConfig>(EMPTY_CHESS);
 	let chessError = $state(false);
 
-	function documentSettings(nextTheme: Theme, nextLocale: Locale, title: string): Attachment<HTMLElement> {
+	function documentSettings(
+		nextTheme: Theme,
+		nextAccent: Accent,
+		nextLocale: Locale,
+		title: string
+	): Attachment<HTMLElement> {
 		return () => {
 			applyTheme(nextTheme);
+			applyAccent(nextAccent);
 			document.documentElement.lang = nextLocale;
 			document.title = title;
 		};
@@ -66,6 +85,25 @@
 	function ontheme(next: Theme) {
 		theme = next;
 	}
+
+	function onaccent(next: Accent) {
+		accent = next;
+	}
+
+	$effect(() => {
+		const onGlobalKeyDown = (e: KeyboardEvent) => {
+			if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K' || e.code === 'KeyK')) {
+				e.preventDefault();
+				e.stopPropagation();
+				cmdOpen = !cmdOpen;
+			}
+		};
+
+		window.addEventListener('keydown', onGlobalKeyDown, { capture: true });
+		return () => {
+			window.removeEventListener('keydown', onGlobalKeyDown, { capture: true });
+		};
+	});
 </script>
 
 <svelte:head>
@@ -77,11 +115,21 @@
 
 <div
 	class="site"
-	{@attach documentSettings(theme, locale, strings.meta.title)}
+	{@attach documentSettings(theme, accent, locale, strings.meta.title)}
 	{@attach loadData}
 >
 	<a class="skip-link" href="#main-content">{strings.nav.skip}</a>
-	<Nav {strings} {locale} {theme} name={profile.bio.name} {onlocale} {ontheme} />
+	<Nav
+		{strings}
+		{locale}
+		{theme}
+		{accent}
+		name={profile.bio.name}
+		{onlocale}
+		{ontheme}
+		{onaccent}
+		oncmd={() => (cmdOpen = true)}
+	/>
 	<main id="main-content" tabindex="-1">
 		<Hero
 			{strings}
@@ -93,11 +141,27 @@
 			place={loc(profile.bio.place, locale)}
 			workplace={loc(profile.bio.workplace, locale)}
 			{theme}
+			companies={profile.companies}
+			githubProjectCount={projects.length || githubProfile.publicRepos || 0}
 		/>
+		<Arsenal {strings} />
 		<Work {strings} companies={profile.companies} {locale} />
 		<Projects {strings} profile={githubProfile} {projects} error={githubError} {locale} />
+		<EnceladusPortal {strings} />
 		<Chess {strings} {chess} error={chessError} />
 		<Contact {strings} {socials} />
 	</main>
 	<Footer {strings} {year} />
+	<CommandPalette
+		open={cmdOpen}
+		{strings}
+		{locale}
+		{theme}
+		{accent}
+		cvUrl={profile.cvUrl}
+		onclose={() => (cmdOpen = false)}
+		{onlocale}
+		{ontheme}
+		{onaccent}
+	/>
 </div>

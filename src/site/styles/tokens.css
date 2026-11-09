@@ -1,15 +1,27 @@
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --paper: #000000;
-  --ink-1: #cdc4ba;
-  --ink-2: #b4aba1;
-  --ink-3: #9a9187;
-  --ink-4: #857c73;
-  --line: color-mix(in srgb, var(--ink-1) 18%, transparent);
+  --paper: #050506;
+  --surface-1: #0b0b0e;
+  --surface-2: #121217;
+  --surface-3: #191920;
+  --surface-glass: color-mix(in srgb, var(--paper) 82%, transparent);
+  --ink-1: #e6dfd5;
+  --ink-2: #bfb6aa;
+  --ink-3: #968d82;
+  --ink-4: #70685f;
+  --accent: #ef4444;
+  --accent-2: #f87171;
+  --line: color-mix(in srgb, var(--ink-1) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink-1) 28%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 32%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 48%, transparent);
+  --status-ok: #22c55e;
   --radius: 2px;
+  --radius-md: 4px;
   --grain: url('../assets/grain.png');
-  --grain-opacity: 0.055;
+  --grain-opacity: 0.05;
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
   --font-serif: 'Fraunces', 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -18,32 +30,93 @@
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2.5rem;
-  --space-6: 4.5rem;
-  --space-7: 7rem;
-  --space-8: 11rem;
-  --nav-h: 3.25rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 9rem;
+  --nav-h: 3.5rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-linear: linear;
   --motion-fast: 180ms;
-  --motion-medium: 480ms;
-  --motion-slow: 900ms;
+  --motion-medium: 420ms;
+  --motion-slow: 820ms;
   --measure: 65ch;
   --grid-max: 112rem;
-  --gutter: clamp(1rem, 3vw, 4rem);
-  --grid-gap: clamp(0.65rem, 1.25vw, 1.5rem);
-  --frame-inset: clamp(0.45rem, 0.8vw, 0.9rem);
-  --registration-size: 0.55rem;
+  --gutter: clamp(1rem, 3vw, 3.75rem);
+  --grid-gap: clamp(0.75rem, 1.35vw, 1.5rem);
+  --frame-inset: 0.22rem;
+  --registration-size: 0.45rem;
 }
 
 [data-theme='light'] {
   color-scheme: light;
-  --paper: #e4ddd4;
-  --ink-1: #0a0908;
-  --ink-2: #3a3530;
-  --ink-3: #5c564e;
-  --ink-4: #6e675e;
-  --line: color-mix(in srgb, var(--ink-1) 16%, transparent);
-  --grain-opacity: 0.045;
+  --paper: #e6dfd6;
+  --surface-1: #ddd5ca;
+  --surface-2: #d3cabd;
+  --surface-3: #c7bdb0;
+  --surface-glass: color-mix(in srgb, var(--paper) 86%, transparent);
+  --ink-1: #0b0a09;
+  --ink-2: #332e29;
+  --ink-3: #575048;
+  --ink-4: #70675d;
+  --accent: #c81e1e;
+  --accent-2: #e02424;
+  --line: color-mix(in srgb, var(--ink-1) 15%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink-1) 30%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 26%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
+  --grain-opacity: 0.04;
+}
+
+[data-accent='amber'] {
+  --accent: #e89b3c;
+  --accent-2: #f5b963;
+}
+
+[data-theme='light'][data-accent='amber'] {
+  --accent: #b85d0c;
+  --accent-2: #d4721a;
+}
+
+[data-accent='crimson'] {
+  --accent: #ef4444;
+  --accent-2: #f87171;
+}
+
+[data-theme='light'][data-accent='crimson'] {
+  --accent: #c81e1e;
+  --accent-2: #e02424;
+}
+
+[data-accent='violet'] {
+  --accent: #8b5cf6;
+  --accent-2: #a78bfa;
+}
+
+[data-theme='light'][data-accent='violet'] {
+  --accent: #6d28d9;
+  --accent-2: #7c3aed;
+}
+
+[data-accent='cyan'] {
+  --accent: #38bdf8;
+  --accent-2: #7dd3fc;
+}
+
+[data-theme='light'][data-accent='cyan'] {
+  --accent: #0284c7;
+  --accent-2: #0369a1;
+}
+
+[data-accent='emerald'] {
+  --accent: #10b981;
+  --accent-2: #34d399;
+}
+
+[data-theme='light'][data-accent='emerald'] {
+  --accent: #047857;
+  --accent-2: #059669;
 }
 
 @media (prefers-reduced-motion: reduce) {
