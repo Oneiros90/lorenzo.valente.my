@@ -15,7 +15,7 @@ void main(){
   vec2 uv = gl_FragCoord.xy/iResolution;
   float t = iTime;
 
-  /* scena (CA a 1 sample — risparmio bandwidth post) */
+  /* scena (CA a 1 sample - risparmio bandwidth post) */
   vec2 c = uv-0.5;
   vec3 col = texture(uScene, uv).rgb;
 

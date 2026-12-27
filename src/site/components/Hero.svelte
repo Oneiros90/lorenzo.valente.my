@@ -348,7 +348,7 @@
 								>{strings.bio.localtime}</span
 							>
 							<span class="rail-val tabular"
-								>{localClock || "—"} CET</span
+								>{localClock || "-"} CET</span
 							>
 						</div>
 					</aside>

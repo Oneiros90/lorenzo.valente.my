@@ -14,7 +14,7 @@
   }
 
   let { name, username, avatar, url, chips = [], meta = [] }: Props = $props();
-  const displayName = $derived(name || username || '—');
+  const displayName = $derived(name || username || '-');
 </script>
 
 <div class="profile-hero">

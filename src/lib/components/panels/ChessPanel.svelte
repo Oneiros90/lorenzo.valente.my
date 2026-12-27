@@ -33,7 +33,7 @@
   const hasStats = $derived(
     chess.timeControls.some((tc) => tc.rating != null) || chess.lastGameResult != null
   );
-  const displayName = $derived(chess.name || chess.username || '—');
+  const displayName = $derived(chess.name || chess.username || '-');
   const chips = $derived(
     [chess.premium ? p.premium : '', chess.league, chess.location].filter(
       (chip): chip is string => Boolean(chip)
@@ -47,7 +47,7 @@
   const noteHost = $derived(noteHref ? displayUrl(noteHref) : '');
 
   function elo(value: number | null): string {
-    return value == null ? '—' : String(value);
+    return value == null ? '-' : String(value);
   }
 
   function gamesPlayed(tc: ChessTimeControl): number {
@@ -64,7 +64,7 @@
   }
 
   function formatJoined(ts: number | null): string {
-    if (ts == null) return '—';
+    if (ts == null) return '-';
     return formatMonthYear(new Date(ts * 1000), localeTag);
   }
 </script>
@@ -118,7 +118,7 @@
         {#if chess.lastGameUrl && lastGame}
           <a href={chess.lastGameUrl} target="_blank" rel="noopener">{lastGame}</a>
         {:else}
-          {lastGame || '—'}
+          {lastGame || '-'}
         {/if}
       </span>
     </div>

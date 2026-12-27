@@ -127,19 +127,19 @@
 			<div class="stat-cell">
 				<span class="meta">{strings.projects.followers}</span>
 				<b class={['value', { skeleton: profile.followers == null && !error }]}>
-					{profile.followers ?? '—'}
+					{profile.followers ?? '-'}
 				</b>
 			</div>
 			<div class="stat-cell">
 				<span class="meta">{strings.projects.repos}</span>
 				<b class={['value', { skeleton: profile.publicRepos == null && !error }]}>
-					{profile.publicRepos ?? '—'}
+					{profile.publicRepos ?? '-'}
 				</b>
 			</div>
 			<div class="stat-cell">
 				<span class="meta">{strings.projects.joined}</span>
 				<b class={['value', { skeleton: !joined && !error }]}>
-					{joined ?? '—'}
+					{joined ?? '-'}
 				</b>
 			</div>
 		</div>

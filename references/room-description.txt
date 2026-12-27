@@ -49,23 +49,23 @@ If you cannot build the exterior as real distant geometry, deliver the exterior 
 
 FURNITURE AND SET DRESSING (static environment only)
 
-DESK — center of the room, facing the window.
+DESK - center of the room, facing the window.
 Low, wide, dark brushed-metal desk, about 3.1 m wide, thin top (~3.5 cm) with slightly rounded edges, high gloss. Two solid dark-metal legs. A thin violet LED strip along the front edge of the desktop (the only warm-violet accent on the furniture). Keep the desktop mostly EMPTY: later interactive props will be placed on it. Allowed set dressing only:
 - Right side: a dark ceramic mug with a thin purple glowing rim.
 - Far left: a small dark cube gadget, unlit or barely pulsing, no holographic projection.
 
-BED — right side of the room, along the right wall, closer to the window than the back wall.
+BED - right side of the room, along the right wall, closer to the window than the back wall.
 Low platform bed, muted dusty grey-mauve fabric, not a hotel white duvet. One pillow toward the window. A thin ice-blue emissive outline under the bed frame, like a floating hover-pallet. Dark metal base.
 
-LEFT WALL — three floating shelves (deep, ~0.40 m), dark metal, wall brackets.
-Top shelf: compact tech gear — a small dark monitor slab (screen off or faintly cyan), a short antenna topped with a sphere, a cubic scanner, a battery cell with a cyan energy window, a folded micro-drone. Lived-in, not store display.
+LEFT WALL - three floating shelves (deep, ~0.40 m), dark metal, wall brackets.
+Top shelf: compact tech gear - a small dark monitor slab (screen off or faintly cyan), a short antenna topped with a sphere, a cubic scanner, a battery cell with a cyan energy window, a folded micro-drone. Lived-in, not store display.
 Middle shelf: three alien plants in dark pots.
   1) Bulbous fleshy plant with two tendrils and round leaves; dark green-black flesh, bioluminescent veins mixing chlorophyll green and violet.
   2) Spiral / coiled plant on a cylindrical pot, beads of glowing tissue along a stem.
   3) Organic crystal cluster: three uneven crystal spikes growing from a square pot, same bioluminescent material, not geological quartz.
 Bottom shelf: weapons as objects, not a gun-game rack. A long rifle (barrel + stock + sight), a compact pistol, a short energy katana with a dark hilt and a thin cyan edge on the blade. Dark gunmetal, high gloss, restrained emissive edges.
 
-RIGHT WALL — three matching but shallower floating shelves, EMPTY. No objects on them. They must stay clear.
+RIGHT WALL - three matching but shallower floating shelves, EMPTY. No objects on them. They must stay clear.
 
 DO NOT INCLUDE (these are added later as separate interactive objects)
 - Tablet / slate on the desk
@@ -76,11 +76,11 @@ DO NOT INCLUDE (these are added later as separate interactive objects)
 - Any hover states, labels, cursors, readable UI, logos, or holograms
 
 Leave empty clearance volumes (do not occupy these with geometry):
-- Desk left: around (−0.70, 0.83, 0.80) — ~0.45 × 0.20 × 0.35 m
-- Desk center-left: around (−0.22, 0.82, 0.90) spreading toward z = 1.18 — keep ~0.7 m of desktop clear
-- Desk center-right: around (0.58, 0.81, 0.82) — ~0.50 × 0.20 × 0.50 m
-- Desk right: around (1.12, 0.80, 1.10) — ~0.30 m radius
-- Right shelves front faces at x ≈ 3.18, y ≈ 1.04 / 1.79 / 2.54 — keep ~0.20 m in front of each shelf empty
+- Desk left: around (−0.70, 0.83, 0.80) - ~0.45 × 0.20 × 0.35 m
+- Desk center-left: around (−0.22, 0.82, 0.90) spreading toward z = 1.18 - keep ~0.7 m of desktop clear
+- Desk center-right: around (0.58, 0.81, 0.82) - ~0.50 × 0.20 × 0.50 m
+- Desk right: around (1.12, 0.80, 1.10) - ~0.30 m radius
+- Right shelves front faces at x ≈ 3.18, y ≈ 1.04 / 1.79 / 2.54 - keep ~0.20 m in front of each shelf empty
 
 LIGHTING TO BAKE INTO MATERIALS (not a studio HDRI on the mesh)
 Primary: cold window light from −Z, color ~ (0.75, 0.85, 1.05), soft, directional, like Saturn-light through ice haze.
@@ -95,7 +95,7 @@ DELIVERABLE FOR A CUSTOM WEBGL2 SITE (not Unity, not Unreal, not Three.js yet)
 
 The destination site (“enceladus-prime”) currently renders this entire room as a raymarched SDF in a WebGL2 fragment shader (fullscreen triangle, GLSL ES 3.00). There is no mesh loader, no glTF, no Three.js. The mesh must therefore be authored so a small custom WebGL2 rasterizer (or a later glTF loader) can replace the room SDF while keeping the existing camera, picking volumes, bloom, and ACES post.
 
-COORDINATE SYSTEM — MUST MATCH THE LIVE CAMERA
+COORDINATE SYSTEM - MUST MATCH THE LIVE CAMERA
 - Y-up, right-handed, 1 unit = 1 meter
 - Do not autoscale, recenter, or rotate to “Y-up from Z-up” on export; author in this space
 - Default camera (do not bake it as the only view, but use it as the hero framing):

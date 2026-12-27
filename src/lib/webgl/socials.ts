@@ -2,7 +2,7 @@ import type { Vec3 } from './types';
 import { SOCIAL_PICK_BASE } from './picks';
 
 /**
- * Right-wall social beacons — MUST sit in front of shelves toward room (-X).
+ * Right-wall social beacons - MUST sit in front of shelves toward room (-X).
  * Shelves hug the wall (~x 3.43–3.67); beacons at x≈3.18 so camera rays hit
  * the pick sphere (covers core + gyro rings) before any shelf slab.
  */

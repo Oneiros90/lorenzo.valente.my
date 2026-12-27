@@ -17,7 +17,7 @@
   let { open, strings, profile, projects, error = false, onclose }: Props = $props();
   const p = $derived(strings.panels.projects);
   const localeTag = $derived(strings.meta.lang === 'it' ? 'it-IT' : 'en-US');
-  const displayName = $derived(profile.name || profile.username || '—');
+  const displayName = $derived(profile.name || profile.username || '-');
   const chips = $derived(
     [
       profile.company,
@@ -26,7 +26,7 @@
     ].filter((chip): chip is string => Boolean(chip))
   );
   const meta = $derived([
-    { label: p.followers, value: profile.followers == null ? '—' : String(profile.followers) },
+    { label: p.followers, value: profile.followers == null ? '-' : String(profile.followers) },
     { label: p.joined, value: formatJoined(profile.joined) }
   ]);
   const noteHref = $derived(profile.url);
@@ -34,9 +34,9 @@
   const hasProfile = $derived(Boolean(profile.username || profile.name));
 
   function formatJoined(iso: string | null): string {
-    if (!iso) return '—';
+    if (!iso) return '-';
     const date = new Date(iso);
-    return Number.isNaN(date.getTime()) ? '—' : formatMonthYear(date, localeTag);
+    return Number.isNaN(date.getTime()) ? '-' : formatMonthYear(date, localeTag);
   }
 </script>
 

@@ -54,7 +54,7 @@
 	}
 
 	function elo(value: number | null) {
-		return value == null ? '—' : String(value);
+		return value == null ? '-' : String(value);
 	}
 </script>
 

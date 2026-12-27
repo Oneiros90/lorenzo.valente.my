@@ -213,7 +213,7 @@
 			<aside class="timeline" aria-label={strings.work.chronology}>
 				<div class="timeline-sticky technical-frame">
 					<p class="timeline-head meta">
-						{strings.work.chronology} // 2013—2026
+						{strings.work.chronology} // 2013-2026
 					</p>
 					<ol>
 						{#each companies as company, idx (company.id)}

@@ -73,7 +73,7 @@ function toProject(repo: GithubRepo, imageUrl: string | null): ProjectConfig {
     description: repo.description ?? '',
     url: repo.html_url,
     stars: repo.stargazers_count,
-    lang: repo.language ?? '—',
+    lang: repo.language ?? '-',
     tags: repo.topics ?? [],
     imageUrl
   };
