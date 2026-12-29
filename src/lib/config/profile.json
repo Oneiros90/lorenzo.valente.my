@@ -1,5 +1,6 @@
 {
   "cvUrl": "https://dl.dropboxusercontent.com/scl/fi/u7da710482r8jhbvg78hc/Lorenzo-Valente-CV-English.pdf?rlkey=yj557vvpvzyk4162b2y19aonj&dl=1",
+  "vatNumber": "13428390010",
   "bio": {
     "archiveId": "2308-LV",
     "status": "active",
@@ -60,7 +61,7 @@
             "it": "Sudoku - Microsoft Solitaire Collection"
           },
           "url": "https://apps.microsoft.com/detail/9wzdncrfhwd2?hl=it-IT&gl=IT",
-          "imageUrl": "https://store-images.s-microsoft.com/image/apps.28398.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.c9e48a38-2b9f-4a26-9e8a-860467751481",
+          "imageUrl": "/images/projects/microsoft-solitaire.png",
           "description": {
             "en": "Development of the Sudoku puzzle game inside Microsoft Solitaire Collection, published by Xbox Game Studios: logic grid mechanics, difficulty levels, note-taking tools, and daily challenges.",
             "it": "Sviluppo del gioco Sudoku integrato in Microsoft Solitaire Collection, pubblicata da Xbox Game Studios: meccaniche di griglia logica, livelli di difficoltà, sistema di note e sfide quotidiane."
@@ -73,7 +74,7 @@
             "it": "Jigsaw - Microsoft Solitaire Collection"
           },
           "url": "https://apps.microsoft.com/detail/9wzdncrfhwd2?hl=it-IT&gl=IT",
-          "imageUrl": "https://store-images.s-microsoft.com/image/apps.28398.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.c9e48a38-2b9f-4a26-9e8a-860467751481",
+          "imageUrl": "/images/projects/microsoft-solitaire.png",
           "description": {
             "en": "Development of the Jigsaw puzzle game inside Microsoft Solitaire Collection, published by Xbox Game Studios: interactive piece snapping, sorting trays, custom cut geometries, and themed packs.",
             "it": "Sviluppo del gioco Jigsaw integrato in Microsoft Solitaire Collection, pubblicata da Xbox Game Studios: incastro interattivo dei tasselli, vassoi di ordinamento, geometrie di taglio e pacchetti tematici."
@@ -115,7 +116,7 @@
             "it": "The Lonesome Guild"
           },
           "url": "https://tinybullstudios.com/games/the-lonesome-guild/",
-          "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1486450/header.jpg",
+          "imageUrl": "/images/projects/the-lonesome-guild.jpg",
           "description": {
             "en": "Single-player top-down action RPG about togetherness: recruit a party of six, switch characters in combat and exploration, and restore hope to a world consumed by loneliness. Published by Don't Nod.",
             "it": "Action RPG single-player in vista dall'alto sull'unione: recluta un party di sei, cambia personaggio in combattimento ed esplorazione e riporta speranza in un mondo divorato dalla solitudine. Pubblicato da Don't Nod."
@@ -128,7 +129,7 @@
             "it": "Omen Exitio: Hunger"
           },
           "url": "https://tinybullstudios.com/games/omen-exitio-hunger-game-book/",
-          "imageUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466520/header.jpg",
+          "imageUrl": "/images/projects/omen-exitio-hunger.jpg",
           "description": {
             "en": "Lovecraftian investigative game-book set in 1927 New York, starting from the real disappearance of Billy Gaffney: gather clues, interview witnesses and navigate a decaying occult city.",
             "it": "Game-book investigativo lovecraftiano ambientato nella New York del 1927, a partire dalla scomparsa reale di Billy Gaffney: raccogli indizi, interroga i testimoni e attraversa una città occultista in rovina."
@@ -141,7 +142,7 @@
             "it": "Foodland"
           },
           "url": "https://gamethinkers.it/portfolio/foodland-un-nuovo-format-educativo/",
-          "imageUrl": "https://gamethinkers.it/wp-content/uploads/Map_Characters.jpg",
+          "imageUrl": "/images/projects/foodland.webp",
           "description": {
             "en": "Game-based learning platform for Fondazione Veronesi: thematic islands on nutrition, cooking, sustainability and movement for primary schools, already used by thousands of pupils.",
             "it": "Piattaforma di game-based learning per Fondazione Veronesi: isole tematiche su alimentazione, cottura, sostenibilità e movimento per le scuole primarie, già usata da migliaia di alunni."
@@ -154,7 +155,7 @@
             "it": "Ross e la Sgrammanebbia"
           },
           "url": "https://gamethinkers.it/portfolio/ross-e-la-sgrammanebbia-videogioco-educativo/",
-          "imageUrl": "https://gamethinkers.it/wp-content/uploads/GameThinkers-portfolio-Ross-e-la-Sgrammanebbia.jpg",
+          "imageUrl": "/images/projects/ross-e-la-sgrammanebbia.jpg",
           "description": {
             "en": "Educational game for Deascuola (Mondadori) that teaches Italian grammar in class: customizable exercises, unlock codes for teachers, and one of the first applied games of its kind in Italy.",
             "it": "Videogioco didattico per Deascuola (Mondadori) che insegna la grammatica italiana in classe: esercizi personalizzabili, codici di sblocco per i docenti e uno dei primi applied game di questo tipo in Italia."
@@ -167,7 +168,7 @@
             "it": "e-Real Museo di Zoologia di Roma"
           },
           "url": "https://gamethinkers.it/portfolio/realta-estesa-museo-di-zoologia-di-roma/",
-          "imageUrl": "https://gamethinkers.it/wp-content/uploads/GameThinkers-portfolio-e-Real-Museo-di-Zoologia-di-Roma-sala-arrigoni.jpg",
+          "imageUrl": "/images/projects/museo-zoologia-roma.jpg",
           "description": {
             "en": "Extended-reality rooms for the Zoology Museum of Rome: gesture and voice interaction with multimedia exhibits and a 3D avatar of Count Arrigoni, the museum's founder.",
             "it": "Sale in realtà estesa per il Museo di Zoologia di Roma: interazione gestuale e vocale con contenuti multimediali e un avatar 3D del conte Arrigoni, fondatore del museo."
@@ -209,7 +210,7 @@
             "it": "Beautiful Inside"
           },
           "url": "https://www.anothereality.io/it/case-studies/beautiful-inside-body-tracking-experience/",
-          "imageUrl": "https://www.anothereality.io/wp-content/uploads/2023/06/Beautiful-inside.jpg",
+          "imageUrl": "/images/projects/beautiful-inside.jpg",
           "description": {
             "en": "Interactive body-tracking installation for DOC Generici at Meeting di Rimini 2019: Kinect + Unity overlay anatomical systems on the visitor's silhouette through a dark tunnel.",
             "it": "Installazione interattiva di body tracking per DOC Generici al Meeting di Rimini 2019: Kinect + Unity sovrappongono gli apparati del corpo alla silhouette del visitatore in un tunnel buio."
@@ -222,7 +223,7 @@
             "it": "The Sea Rider"
           },
           "url": "https://www.anothereality.io/it/case-studies/the-sea-rider-msc-advergame/",
-          "imageUrl": "https://www.anothereality.io/wp-content/uploads/2023/06/The_Sea_Rider_banner.jpg",
+          "imageUrl": "/images/projects/the-sea-rider.jpg",
           "description": {
             "en": "Mobile advergame for MSC: command a cargo ship, avoid wildlife and coasts, use currents and biofuel, and learn maritime sustainability. 50k+ downloads.",
             "it": "Advergame mobile per MSC: comanda una nave cargo, evita fauna e coste, usa correnti e biofuel e impari la sostenibilità marittima. Oltre 50 mila download."
@@ -235,7 +236,7 @@
             "it": "Simulatore VR operazioni in quota"
           },
           "url": "https://www.anothereality.io/it/case-studies/simulazione-operazioni-quota/",
-          "imageUrl": "https://www.anothereality.io/wp-content/uploads/2023/05/exp2_10-1024x544.png",
+          "imageUrl": "/images/projects/simulatore-quota.jpg",
           "description": {
             "en": "VR training hub for Terna high-altitude electrical work: realistic procedures on HTC Vive Pro, built in Unity, so operators can practice dangerous tasks safely.",
             "it": "Hub di training VR per Terna sulle operazioni in quota: procedure realistiche su HTC Vive Pro, sviluppato in Unity, per esercitarsi in sicurezza su compiti pericolosi."
@@ -248,7 +249,7 @@
             "it": "MR. FINI, The Experience"
           },
           "url": "https://www.anothereality.io/it/case-studies/mr-fini-the-experience/",
-          "imageUrl": "https://www.anothereality.io/wp-content/uploads/2022/12/mrfini.jpg",
+          "imageUrl": "/images/projects/mr-fini.jpg",
           "description": {
             "en": "AR app for Guè Pequeno's album launch with Island Records: step into the cover hotel room, unlock exclusive tracks and pre-order. 35k+ downloads, #1 on the App Store.",
             "it": "App AR per il lancio dell'album di Guè Pequeno con Island Records: entra nella stanza d'albergo di copertina, sblocca brani inediti e preordina. Oltre 35 mila download, #1 sull'App Store."
@@ -290,7 +291,7 @@
             "it": "XR-STAR"
           },
           "url": "https://illogic.xyz/case/xr-star-virtual-reality-platform/",
-          "imageUrl": "https://illogic.xyz/wp-content/uploads/2019/01/vr-star-01.jpg",
+          "imageUrl": "/images/projects/xr-star.jpg",
           "description": {
             "en": "Immersive VR operations-training platform for Oil & Gas: photorealistic plant twins for construction preview, crew training, process simulation and HSE risk management.",
             "it": "Piattaforma VR di operations training per Oil & Gas: gemelli fotorealistici di impianti per anteprima di costruzione, formazione, simulazione di processo e gestione del rischio HSE."
@@ -303,7 +304,7 @@
             "it": "A4BLUE"
           },
           "url": "https://illogic.xyz/case/a4blue/",
-          "imageUrl": "https://illogic.xyz/wp-content/uploads/2019/02/a4blue.jpg",
+          "imageUrl": "/images/projects/a4blue.jpg",
           "description": {
             "en": "EU R&D project on human-automation interaction. Illogic developed the VR and AR applications for adaptive, multimodal workplace assistance.",
             "it": "Progetto di R&S europeo sull'interazione uomo-automazione. Illogic ha sviluppato le applicazioni VR e AR per l'assistenza adattiva e multimodale in ambiente di lavoro."
@@ -316,7 +317,7 @@
             "it": "MOGAR"
           },
           "url": "https://illogic.xyz/case/morgar-vr/",
-          "imageUrl": "https://illogic.xyz/wp-content/uploads/2019/02/morgar-03.jpg",
+          "imageUrl": "/images/projects/mogar.jpg",
           "description": {
             "en": "Immersive VR simulator of a molding press, paired with a fluid-dynamics engine and a machine-learning experiential database. Holograms of the molded part can be inspected in AR on HoloLens.",
             "it": "Simulatore VR immersivo di una pressa di stampaggio, affiancato a un motore fluidodinamico e a un database esperienziale con machine learning. Gli ologrammi del pezzo stampato si ispezionano in AR su HoloLens."
@@ -358,7 +359,7 @@
             "it": "LifeMIPP / InNat"
           },
           "url": "https://lifemipp.eu/",
-          "imageUrl": "https://www.innat.unimol.it/wp-content/uploads/2021/02/Logo-300x70.png",
+          "imageUrl": "/images/projects/lifemipp.png",
           "description": {
             "en": "Citizen-science platform for monitoring EU-protected insects (LIFE MIPP, then InNat and Start2000): public reports, mapping and data later merged into Italy's National Biodiversity Network.",
             "it": "Piattaforma di citizen science per il monitoraggio di insetti protetti a livello europeo (LIFE MIPP, poi InNat e Start2000): segnalazioni, mappatura e dati poi confluiti nel Network Nazionale della Biodiversità."

@@ -1,0 +1,72 @@
+{
+  "title": "Informativa privacy",
+  "updated": "Ultimo aggiornamento: 29 dicembre 2026",
+  "home": "Torna al sito",
+  "switchLang": "English",
+  "vat": "P. IVA",
+  "summary": "Questo sito non usa cookie, statistiche, pubblicità o strumenti di tracciamento. I dati trattati sono solo quelli necessari a mostrarti le pagine e a rispondere se mi scrivi.",
+  "controller": "Titolare del trattamento",
+  "sections": [
+    {
+      "title": "Dati di navigazione",
+      "body": [
+        "Il sito è ospitato su GitHub Pages, un servizio di GitHub, Inc. (Stati Uniti). Quando apri una pagina, GitHub riceve il tuo indirizzo IP e i dati tecnici della richiesta, e registra l'indirizzo IP per motivi di sicurezza. Io non ho accesso a questi registri.",
+        "Il trattamento serve a far funzionare e proteggere il sito. La base giuridica è il legittimo interesse (art. 6, par. 1, lett. f del GDPR). Senza questi dati le pagine non possono essere mostrate. I tempi di conservazione sono stabiliti da GitHub nella sua informativa."
+      ],
+      "links": [
+        {
+          "label": "Informativa privacy di GitHub",
+          "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        }
+      ]
+    },
+    {
+      "title": "Se mi scrivi",
+      "body": [
+        "Se mi mandi un'email, uso il tuo indirizzo e il contenuto del messaggio solo per risponderti e gestire la tua richiesta. Scrivermi è facoltativo.",
+        "La base giuridica è l'esecuzione di misure precontrattuali o di un contratto, se la richiesta riguarda un lavoro (art. 6, par. 1, lett. b del GDPR), oppure il legittimo interesse a rispondere negli altri casi (lett. f).",
+        "Conservo i messaggi per il tempo necessario a gestire la richiesta e l'eventuale rapporto che ne nasce, poi li cancello, salvo obblighi di legge. I messaggi passano da Cloudflare, che li inoltra, e dal fornitore della mia casella di posta."
+      ]
+    },
+    {
+      "title": "Preferenze salvate nel browser",
+      "body": [
+        "Se cambi il tema o il colore del sito, la scelta viene salvata nella memoria locale del tuo browser (chiavi valente-theme e valente-accent) per ritrovarla alla visita successiva. Se non cambi nulla, non viene salvato nulla.",
+        "È una funzione tecnica che non richiede consenso. Le preferenze non vengono inviate a nessuno e restano nel browser finché non cancelli i dati del sito."
+      ]
+    },
+    {
+      "title": "Contenuti e link esterni",
+      "body": [
+        "Caratteri, immagini e dati di GitHub e Chess.com sono serviti insieme al sito: aprendo le pagine il tuo browser non contatta altri servizi.",
+        "I link al CV (Dropbox), ai social e agli altri siti si aprono solo se li selezioni. Da quel momento vale l'informativa del sito che visiti."
+      ]
+    },
+    {
+      "title": "Destinatari e trasferimenti fuori dall'UE",
+      "body": [
+        "Non vendo i dati e non li uso per profilarti o per prendere decisioni automatizzate. Li ricevono solo i fornitori indicati sopra.",
+        "GitHub e Cloudflare possono trattare dati negli Stati Uniti. GitHub dichiara di aderire al Data Privacy Framework UE-USA; Cloudflare descrive nella propria informativa le garanzie che applica."
+      ],
+      "links": [
+        {
+          "label": "Informativa privacy di Cloudflare",
+          "url": "https://www.cloudflare.com/privacypolicy/"
+        }
+      ]
+    },
+    {
+      "title": "I tuoi diritti",
+      "body": [
+        "Puoi chiedermi di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso o riceverli in un formato riutilizzabile, e puoi opporti ai trattamenti basati sul legittimo interesse (artt. 15-22 del GDPR). Basta scrivere all'indirizzo indicato in alto.",
+        "Se ritieni che i tuoi dati siano trattati in modo scorretto, puoi presentare reclamo al Garante per la protezione dei dati personali."
+      ],
+      "links": [
+        {
+          "label": "Garante per la protezione dei dati personali",
+          "url": "https://www.garanteprivacy.it"
+        }
+      ]
+    }
+  ]
+}

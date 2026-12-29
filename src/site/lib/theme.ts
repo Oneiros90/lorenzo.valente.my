@@ -44,18 +44,25 @@ export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#050506' : '#e6dfd6');
-  try {
-    localStorage.setItem(KEY, theme);
-  } catch {
-    /* ignore */
-  }
 }
 
 export function applyAccent(accent: Accent) {
   document.documentElement.dataset.accent = accent;
+}
+
+/* Call these only when the visitor picks a value: nothing is stored otherwise. */
+export function saveTheme(theme: Theme) {
+  save(KEY, theme);
+}
+
+export function saveAccent(accent: Accent) {
+  save(ACCENT_KEY, accent);
+}
+
+function save(key: string, value: string) {
   try {
-    localStorage.setItem(ACCENT_KEY, accent);
+    localStorage.setItem(key, value);
   } catch {
-    /* ignore */
+    /* private mode */
   }
 }

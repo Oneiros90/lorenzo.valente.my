@@ -61,6 +61,7 @@ export interface BioConfig {
 
 export interface ProfileConfig {
   cvUrl: string;
+  vatNumber: string;
   bio: BioConfig;
   companies: CompanyConfig[];
 }

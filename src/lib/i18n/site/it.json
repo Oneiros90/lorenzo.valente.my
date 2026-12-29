@@ -185,7 +185,7 @@
     "loss": "Sconfitta",
     "draw": "Patta",
     "profile": "Apri profilo ufficiale Chess.com",
-    "poster": "Punteggi ELO in tempo reale"
+    "poster": "Punteggi ELO aggiornati ogni giorno"
   },
   "contact": {
     "index": "06",
@@ -215,6 +215,8 @@
   },
   "footer": {
     "rights": "Tutti i diritti riservati. Progettato e ingegnerizzato da Lorenzo Valente.",
-    "back": "Torna in cima"
+    "back": "Torna in cima",
+    "vat": "P. IVA",
+    "privacy": "Privacy"
   }
 }

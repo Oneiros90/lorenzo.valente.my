@@ -84,7 +84,7 @@
 	<div class="poster technical-frame">
 		<div class="poster-head meta">
 			<PretextField text={strings.chess.poster} tag="span" orbs={false} />
-			<span>CHESS.COM LIVE TELEMETRY // @{chess.username}</span>
+			<span>CHESS.COM TELEMETRY // @{chess.username}</span>
 		</div>
 
 		<div class="mark-wrap" aria-hidden="true">

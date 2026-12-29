@@ -185,7 +185,7 @@
     "loss": "Loss",
     "draw": "Draw",
     "profile": "Open official Chess.com profile",
-    "poster": "Live ELO ratings"
+    "poster": "ELO ratings, updated daily"
   },
   "contact": {
     "index": "06",
@@ -215,6 +215,8 @@
   },
   "footer": {
     "rights": "All rights reserved. Designed and engineered by Lorenzo Valente.",
-    "back": "Back to top"
+    "back": "Back to top",
+    "vat": "Italian VAT no.",
+    "privacy": "Privacy"
   }
 }

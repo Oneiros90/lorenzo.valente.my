@@ -1,3 +1,5 @@
 node_modules
 dist
 .DS_Store
+# Downloaded by `npm run sync`
+public/data

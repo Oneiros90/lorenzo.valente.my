@@ -20,4 +20,6 @@
     <span>{clock}</span>
   </div>
 </div>
-<div class="hud hud--br" class:hud--hidden={hidden}>{strings.hud.atmosphere}</div>
+<div class="hud hud--br" class:hud--hidden={hidden}>
+  {strings.hud.atmosphere} · <a href={`/privacy/?lang=${strings.meta.lang}`}>Privacy</a>
+</div>

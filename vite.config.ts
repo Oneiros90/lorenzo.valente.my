@@ -2,14 +2,16 @@ import { defineConfig, type Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import path from 'node:path';
 
-function enceladusSlash(): Plugin {
+/** Same redirect GitHub Pages does for folders. */
+function trailingSlash(): Plugin {
   return {
-    name: 'enceladus-slash',
+    name: 'trailing-slash',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (req.url === '/enceladus') {
+        const [, page, query = ''] = req.url?.match(/^(\/(?:enceladus|privacy))(\?.*)?$/) ?? [];
+        if (page) {
           res.statusCode = 302;
-          res.setHeader('Location', '/enceladus/');
+          res.setHeader('Location', `${page}/${query}`);
           res.end();
           return;
         }
@@ -20,7 +22,7 @@ function enceladusSlash(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [svelte(), enceladusSlash()],
+  plugins: [svelte(), trailingSlash()],
   resolve: {
     alias: {
       $lib: path.resolve('src/lib'),
@@ -34,7 +36,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve('index.html'),
-        enceladus: path.resolve('enceladus/index.html')
+        enceladus: path.resolve('enceladus/index.html'),
+        privacy: path.resolve('privacy/index.html')
       },
       output: {
         manualChunks(id) {

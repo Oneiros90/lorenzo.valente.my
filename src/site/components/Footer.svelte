@@ -1,24 +1,28 @@
 <script lang="ts">
-	import type { SiteLocaleData } from "$lib/i18n";
+	import type { Locale, SiteLocaleData } from "$lib/i18n";
 
 	interface Props {
 		strings: SiteLocaleData;
 		year: number;
+		locale: Locale;
+		vatNumber: string;
 	}
 
-	let { strings, year }: Props = $props();
+	let { strings, year, locale, vatNumber }: Props = $props();
 </script>
 
 <footer class="footer">
 	<div class="footer-grid">
 		<div class="cluster">
 			<p>{strings.meta.title} · {year}</p>
+			<p>{strings.footer.vat} {vatNumber}</p>
 		</div>
 		<div class="cluster end">
 			<div class="footer-links">
 				<a class="enceladus" href="/enceladus/"
 					>{strings.nav.enceladus} ↗</a
 				>
+				<a href={`/privacy/?lang=${locale}`}>{strings.footer.privacy}</a>
 				<a href="#bio">{strings.footer.back} ↑</a>
 			</div>
 			<p class="rights">{strings.footer.rights}</p>

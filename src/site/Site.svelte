@@ -11,6 +11,8 @@
 		applyTheme,
 		getInitialAccent,
 		getInitialTheme,
+		saveAccent,
+		saveTheme,
 		type Accent,
 		type Theme
 	} from './lib/theme';
@@ -84,10 +86,12 @@
 
 	function ontheme(next: Theme) {
 		theme = next;
+		saveTheme(next);
 	}
 
 	function onaccent(next: Accent) {
 		accent = next;
+		saveAccent(next);
 	}
 
 	$effect(() => {
@@ -151,7 +155,7 @@
 		<Chess {strings} {chess} error={chessError} />
 		<Contact {strings} {socials} />
 	</main>
-	<Footer {strings} {year} />
+	<Footer {strings} {year} {locale} vatNumber={profile.vatNumber} />
 	<CommandPalette
 		open={cmdOpen}
 		{strings}

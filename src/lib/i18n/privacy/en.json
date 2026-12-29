@@ -1,0 +1,72 @@
+{
+  "title": "Privacy notice",
+  "updated": "Last updated: 29 December 2026",
+  "home": "Back to the site",
+  "switchLang": "Italiano",
+  "vat": "Italian VAT no.",
+  "summary": "This site uses no cookies, analytics, advertising or tracking tools. The only data processed is what is needed to show you the pages and to reply if you write to me.",
+  "controller": "Data controller",
+  "sections": [
+    {
+      "title": "Browsing data",
+      "body": [
+        "The site is hosted on GitHub Pages, a service of GitHub, Inc. (United States). When you open a page, GitHub receives your IP address and the technical details of the request, and logs the IP address for security purposes. I have no access to these logs.",
+        "This processing keeps the site running and secure. The legal basis is legitimate interest (Art. 6(1)(f) GDPR). Without this data the pages cannot be shown. GitHub sets the retention periods in its own privacy statement."
+      ],
+      "links": [
+        {
+          "label": "GitHub privacy statement",
+          "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        }
+      ]
+    },
+    {
+      "title": "If you write to me",
+      "body": [
+        "If you send me an email, I use your address and the content of your message only to reply and handle your request. Writing to me is optional.",
+        "The legal basis is taking steps before a contract or performing one, if your request is about work (Art. 6(1)(b) GDPR), or my legitimate interest in replying in all other cases (point (f)).",
+        "I keep messages for as long as needed to handle the request and any working relationship that follows, then delete them unless the law requires otherwise. Messages pass through Cloudflare, which forwards them, and my mailbox provider."
+      ]
+    },
+    {
+      "title": "Preferences saved in your browser",
+      "body": [
+        "If you change the site's theme or colour, your choice is saved in your browser's local storage (keys valente-theme and valente-accent) so it is there on your next visit. If you change nothing, nothing is saved.",
+        "This is a technical feature that does not require consent. The preferences are not sent to anyone and stay in your browser until you clear the site's data."
+      ]
+    },
+    {
+      "title": "External content and links",
+      "body": [
+        "Fonts, images and data from GitHub and Chess.com are served together with the site: opening the pages does not make your browser contact other services.",
+        "Links to my CV (Dropbox), social profiles and other sites open only if you select them. From then on, the privacy notice of the site you visit applies."
+      ]
+    },
+    {
+      "title": "Recipients and transfers outside the EU",
+      "body": [
+        "I do not sell data or use it for profiling or automated decisions. Only the providers mentioned above receive it.",
+        "GitHub and Cloudflare may process data in the United States. GitHub states that it complies with the EU-U.S. Data Privacy Framework; Cloudflare describes the safeguards it applies in its own privacy policy."
+      ],
+      "links": [
+        {
+          "label": "Cloudflare privacy policy",
+          "url": "https://www.cloudflare.com/privacypolicy/"
+        }
+      ]
+    },
+    {
+      "title": "Your rights",
+      "body": [
+        "You can ask me for access to your data, to correct it, delete it, restrict its use or receive it in a reusable format, and you can object to processing based on legitimate interest (Arts. 15-22 GDPR). Just write to the address above.",
+        "If you believe your data is being handled unlawfully, you can lodge a complaint with the Italian data protection authority (Garante) or the authority of the country where you live."
+      ],
+      "links": [
+        {
+          "label": "Garante per la protezione dei dati personali",
+          "url": "https://www.garanteprivacy.it"
+        }
+      ]
+    }
+  ]
+}

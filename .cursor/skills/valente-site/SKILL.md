@@ -9,6 +9,8 @@ Two surfaces, one content source:
 
 - `/` is a high-impact interactive engineering portfolio & CV inspired by Ryoku workstation aesthetics (precision typography, dynamic accent theming, real-time interactive canvas graphics, command palette, and scannable CV ergonomics).
 - `/enceladus/` is the full-screen WebGL2 SDF raymarched 3D experience, linked prominently from the nav and via an interactive portal section on `/`.
+- `/privacy/` is the privacy notice (IT/EN). Update it whenever data handling changes.
+- Never load anything from third-party domains at runtime: project images live in `public/images/`, and GitHub/Chess.com data is downloaded into `public/data/` by `npm run sync` (not in git; run by every deploy, daily included).
 - Shared facts live in `src/lib/config/` and the chess/github fetchers. Never duplicate bio, companies, projects, or socials.
 
 ## Tokens & Dynamic Accents

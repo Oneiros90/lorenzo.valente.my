@@ -48,6 +48,15 @@
   color: #8f86c9;
 }
 
+.hud--br a {
+  color: inherit;
+  pointer-events: auto;
+}
+
+.hud--hidden a {
+  pointer-events: none;
+}
+
 @media (max-width: 768px) {
   .hud-top {
     position: fixed;
